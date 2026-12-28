@@ -178,15 +178,15 @@ function patchWeights() {
 /* ---------- trip sheet ---------- */
 const short = x => x.n.split(',')[0] + (x.d ? `, ${when(x)}` : '');
 const plus = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
-const booking = (t, { f, s }) => { const [a, b] = f.d || DATES, i = plus(a, t.late); return 'https://www.booking.com/searchresults.html?' + new URLSearchParams({ ss: (s.q || s.n.split(/[,+(]/)[0].trim()) + ' ' + (t.town || t.name) + ' ' + t.country, checkin: i, checkout: t.nights ? plus(i, t.nights) : b, group_adults: 2, no_rooms: 1, selected_currency: 'CAD' }); };
-const flightsUrl = (t, f) => 'https://www.google.com/travel/flights?' + new URLSearchParams({ hl: 'en', gl: 'CA', curr: 'CAD', q: `Flights to ${t.code || t.name} from YUL on ${(f.d || DATES).join(' through ')}` });
+const booking = (t, { f, s }) => { const [a, b] = f.d || DATES, i = plus(a, t.late); return 'https://www.booking.com/searchresults.html?' + new URLSearchParams({ ss: (s.q || s.n.split(/[,+(]/)[0].trim()) + ' ' + (s.town || t.town || t.name) + ' ' + t.country, checkin: i, checkout: s.nights || t.nights ? plus(i, s.nights || t.nights) : b, group_adults: 2, no_rooms: 1, selected_currency: 'CAD' }); };
+const flightsUrl = (t, f) => 'https://www.google.com/travel/flights?' + new URLSearchParams({ hl: 'en', gl: 'CA', curr: 'CAD', q: `Flights to ${f.to || t.code || t.name} from YUL on ${(f.d || DATES).join(' through ')}` });
 const mapUrl = (t, n) => 'https://www.google.com/maps/search/?' + new URLSearchParams({ api: 1, query: `${n}, ${n.includes(',') ? '' : t.name + ', '}${t.country === 'Caribbean' ? t.name : t.country}` });
 function costsTab(t, e, o) {
   const max = Math.max(...Object.values(e.cost), 1);
   return COSTS.map(c => {
     const from = t.made ? `Claude’s estimate${t.web ? ' from the web' : ''}, ${esc(t.on)}. Check the live price.` : 'Found 28 December.', mine = o.cost?.[c.id] != null, list = c.id === 'flights' ? flightsFor(t, e.s) : c.id === 'stay' ? t.stays : null, cur = c.id === 'flights' ? e.f : e.s;
     const pick = list?.length === 1 && !t.own ? `<p class="wide">${esc(list[0].n)}, ${c.id === 'flights' ? `${when(list[0])}, ${cash(list[0].p)} each` : cash(list[0].p)}</p>` : list && !t.own ? `<select class="wide" id="s-${c.id}" data-opt="${c.id === 'flights' ? 'f' : 's'}" aria-label="${c.name} option">${list.map(x => `<option value="${x.id}" ${x === cur ? 'selected' : ''}>${esc(x.n)}, ${c.id === 'flights' ? when(x) + ', ' + cash(x.p) + ' each' : `${x.score ? `guests ${x.score}, ` : ''}${cash(x.p)}`}</option>`).join('')}</select>` : '';
-    const note = mine ? `Your price. <button class="link" data-clear="${c.id}">Go back to ours</button>` : t.own ? 'Type your price' : c.id === 'flights' ? `${from} ${esc(t.when)}` : list ? `${from} ${esc(e.s.note)}` : c.id === 'extra' && e.f.bag ? `Includes ${cash(e.f.bag)} for Flair bags (estimate)` : `${esc(t.cost[c.id][1])} (estimate)`;
+    const note = mine ? `Your price. <button class="link" data-clear="${c.id}">Go back to ours</button>` : t.own ? 'Type your price' : c.id === 'flights' ? `${from} ${esc(t.when)}` : list ? `${from} ${esc(e.s.note)}` : c.id === 'extra' && e.f.bag ? `Includes ${cash(e.f.bag)} for Flair bags (estimate)` : `${esc((e.s.c?.[c.id] || t.cost[c.id])[1])} (estimate)`;
     return `<div class="row"><label for="c-${c.id}">${c.name}</label><i class="money" style="font-style:normal">$<input type="number" inputmode="numeric" min="0" step="10" id="c-${c.id}" data-cost="${c.id}" value="${Math.round(e.cost[c.id])}"></i>
       ${pick}<div class="wide meter"><i id="m-${c.id}" style="width:${e.cost[c.id] / max * 100}%"></i></div><p class="wide" id="n-${c.id}">${note}</p></div>`;
   }).join('') + `<div class="total"><span>Total for 4 <span id="sh-gap" class="cost"></span></span><b id="sh-total"></b></div><div id="tip"></div>`;
@@ -208,14 +208,12 @@ function scoreTab(t, e, o) {
   }).join('');
 }
 let daysOpen = false;
-// A shorter stay keeps the first days and the trip home
-const dayList = (t, s) => { const n = s.d ? (Date.parse(s.d[1]) - Date.parse(s.d[0])) / 864e5 : t.days.length; return t.days.length > n + 1 ? [...t.days.slice(0, n), t.days.at(-1)] : t.days; };
 const spots = (t, h, xs, pics) => `<h3>${h}</h3>${xs.map((v, i) => `<div class="see">${pics?.[i + 1] ? `<button class="th" data-pic="${i + 1}" aria-label="Bigger photo of ${esc(v[0])}">${img(pics[i + 1], 1)}</button>` : ''}<div><b>${esc(v[0])}</b><p>${esc(v[1])}</p></div><a href="${esc(mapUrl(t, v[0]))}" target="_blank" rel="noopener" aria-label="Map of ${esc(v[0])}">Map</a></div>`).join('')}`;
 function doTab(t, e) {
   if (t.own) return '<p style="padding-top:16px">This is your own trip. Fill in its costs and ratings, and it joins the ranking.</p>';
-  return `${t.june.temp ? `<div class="three"><div><b>${t.june.temp}°</b><span>daytime high</span></div><div><b>${t.june.rain} of 11</b><span>days with rain</span></div><div><b>${t.june.sea}°</b><span>sea</span></div></div>` : ''}
+  return `${t.june.temp ? `<div class="three"><div><b>${t.june.temp}°</b><span>daytime high</span></div><div><b>${t.june.rain} of 15</b><span>days with rain</span></div><div><b>${t.june.sea}°</b><span>sea</span></div></div>` : ''}
     ${t.visits.length ? spots(t, 'See', t.visits, photos(t)) : ''}${t.eat ? spots(t, 'Eat', t.eat) : ''}
-    ${t.days ? `<details class="days"${daysOpen ? ' open' : ''}><summary>Day by day</summary><ol>${dayList(t, e.s).map(d => `<li>${esc(d)}</li>`).join('')}</ol></details>` : ''}
+    ${t.days ? `<details class="days"${daysOpen ? ' open' : ''}><summary>Day by day</summary><ol>${(e.s.days || t.days).map(d => `<li>${esc(d)}</li>`).join('')}</ol></details>` : ''}
     <div class="go"><a href="${esc(flightsUrl(t, e.f))}" target="_blank" rel="noopener">Check flights</a><a href="${esc(booking(t, e))}" target="_blank" rel="noopener">Check this stay</a></div>
     ${t.src?.length ? `<p class="src"><b>Claude looked at</b> ${t.src.map(x => `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)}</a>`).join(', ')}</p>` : ''}`;
 }
