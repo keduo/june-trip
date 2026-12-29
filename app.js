@@ -217,7 +217,7 @@ let daysOpen = false;
 const spots = (t, h, xs, pics) => `<h3>${h}</h3>${xs.map((v, i) => `<div class="see">${pics?.[i + 1] ? `<button class="th" data-pic="${i + 1}" aria-label="Bigger photo of ${esc(v[0])}">${img(pics[i + 1], 1)}</button>` : ''}<div><b>${esc(v[0])}</b><p>${esc(v[1])}</p></div><a href="${esc(mapUrl(t, v[0]))}" target="_blank" rel="noopener" aria-label="Map of ${esc(v[0])}">Map</a></div>`).join('')}`;
 function doTab(t, e) {
   if (t.own) return '<p style="padding-top:16px">This is your own trip. Fill in its costs and ratings, and it joins the ranking.</p>';
-  return `${t.june.temp ? `<div class="three"><div><b>${t.june.temp}°</b><span>daytime high</span></div><div><b>${t.june.rain} of 15</b><span>days with rain</span></div><div><b>${t.june.sea}°</b><span>sea</span></div></div>` : ''}
+  return `${t.june.temp ? `<div class="three"${t.june.sea ? '' : ' style="grid-template-columns:1fr 1fr"'}><div><b>${t.june.temp}°</b><span>daytime high</span></div><div><b>${t.june.rain} of 15</b><span>days with rain</span></div>${t.june.sea ? `<div><b>${t.june.sea}°</b><span>sea</span></div>` : ''}</div>` : ''}
     ${t.visits.length ? spots(t, 'See', t.visits, photos(t)) : ''}${t.eat ? spots(t, 'Eat', t.eat) : ''}
     ${t.days ? `<details class="days"${daysOpen ? ' open' : ''}><summary>Day by day</summary><ol>${(e.s.days || t.days).map(d => `<li>${esc(d)}</li>`).join('')}</ol></details>` : ''}
     <div class="go"><a href="${esc(flightsUrl(t, e.f))}" target="_blank" rel="noopener">Check flights</a>${!e.s.air ? out(booking(t, e), 'Check this stay') : (parts(t, e.s) ? out(booking(t, e), 'Check the resort') : '') + out(airbnb(t, e), 'Check the Airbnb')}</div>

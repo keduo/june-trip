@@ -66,6 +66,18 @@ const PHOTOS = {
     {"f": "hammamet-2", "w": 1200, "name": "Hammamet kasbah", "alt": "Fort walls and white houses beside the sea", "by": "Marc Ryckaert (MJJR)", "lic": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:Hammamet_Kasba_R03.jpg"},
     {"f": "hammamet-3", "w": 1200, "name": "Sidi Bou Said", "alt": "Blue terraces high above the sea", "by": "سليم ابراهمي", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Sidi_Bousaid_2023.jpg"},
   ],
+  "prague": [
+    {"f": "prague-0", "w": 1200, "name": "Prague", "alt": "Prague Castle above red rooftops, seen from the air", "by": "Tim Adams", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Bird_mode_Prague_Castle.jpg"},
+    {"f": "prague-1", "w": 1200, "name": "Prague Zoo", "alt": "Baby elephant beside its mother", "by": "A.Savin", "lic": "FAL", "page": "https://commons.wikimedia.org/wiki/File:Prague_07-2016_Zoo_img04_Elephas_maximus.jpg"},
+    {"f": "prague-2", "w": 1200, "name": "Petřín hill", "alt": "Little castle that holds the mirror maze", "by": "MedaBleda, Prague City Tourism", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Bludi%C5%A1t%C4%9B.jpg"},
+    {"f": "prague-3", "w": 966, "name": "Old Town Square", "alt": "Colourful old houses around a big square", "by": "Jakub Hałun", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:20190816_Rynek_Staromiejski_w_Pradze_1143_5231.jpg"},
+  ],
+  "provence": [
+    {"f": "provence-0", "w": 1023, "name": "La Ciotat old port", "alt": "Wooden fishing boat in front of colourful houses", "by": "Kartiste", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:La_Ciotat_(13).jpg"},
+    {"f": "provence-1", "w": 1200, "name": "The Calanques", "alt": "Kayak on turquoise water between pine-covered cliffs", "by": "Michal Osmenda from Brussels, Belgium", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Calanque_near_Cassis,_Provence,_France_(6052994386).jpg"},
+    {"f": "provence-2", "w": 1200, "name": "Cassis", "alt": "Busy small beach on a calm blue bay", "by": "Chabe01", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Anse_Grande_Mer_Cassis_6.jpg"},
+    {"f": "provence-3", "w": 1200, "name": "Île Verte", "alt": "Small green island just off the coast", "by": "Thérèse Gaigé", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Le_parc_du_Mugel_(La_Ciotat,_13)_-_21.jpg"},
+  ],
   "split": [
     {"f": "split-0", "w": 897, "name": "Valladolid", "alt": "Old convent in Valladolid under a blue sky", "by": "Michael McCullough", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Monastery_of_San_Bernardino_de_Siena,_Valladolid,_Mexico.jpg"},
     {"f": "split-1", "w": 1200, "name": "Cenote Zací", "alt": "Swimmers in a deep round pool with hanging plants", "by": "Álvaro de la Paz Franco", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Cenote_Zaci_11.jpg"},
