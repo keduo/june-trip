@@ -120,6 +120,12 @@ const PHOTOS = {
     {"f": "dominicana-2", "w": 822, "name": "Monkeyland", "alt": "Small squirrel monkey with its hand on its mouth", "by": "Alex Guillaume alx2bgx", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Dominican_Republic_(Unsplash_0MC0o-xLucM).jpg"},
     {"f": "dominicana-3", "w": 1200, "name": "Old town", "alt": "Green wooden house with a balcony and a flag", "by": "Cheposo", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Casa_Museo_General_Luper%C3%B3n.jpg"},
   ],
+  "nassau": [
+    {"f": "nassau-0", "w": 1059, "name": "Paradise Island", "alt": "Two white beaches side by side in turquoise water", "by": "ParsonsPhotographyNL", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:The_Cove_Atlantis_resort_.jpg"},
+    {"f": "nassau-1", "w": 1200, "name": "Ardastra Gardens", "alt": "Pink flamingos walking on green grass", "by": "Charles Pluta from Augusta, USA", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Flamingos_-Ardastra_Gardens-8k.jpg"},
+    {"f": "nassau-2", "w": 1200, "name": "Paradise Island lighthouse", "alt": "White lighthouse on a rocky point in blue water", "by": "Ivan Curra", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Paradise_Island_Lighthouse,_NASSAU_BAHAMAS.jpg"},
+    {"f": "nassau-3", "w": 1200, "name": "Fort Fincastle", "alt": "Stone fort shaped like a ship under a blue sky", "by": "Taugenichts80", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Fort_Fincastle.JPG"},
+  ],
   "split": [
     {"f": "split-0", "w": 897, "name": "Valladolid", "alt": "Old convent in Valladolid under a blue sky", "by": "Michael McCullough", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Monastery_of_San_Bernardino_de_Siena,_Valladolid,_Mexico.jpg"},
     {"f": "split-1", "w": 1200, "name": "Cenote Zací", "alt": "Swimmers in a deep round pool with hanging plants", "by": "Álvaro de la Paz Franco", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Cenote_Zaci_11.jpg"},
