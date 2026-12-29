@@ -602,6 +602,26 @@ const TRIPS = [
     days: ['Overnight flight', 'Land, drive, early night', 'Water park', 'Mokrice Castle', 'Water park', 'Ljubljana and its dragons', 'Slow day, Brežice', 'Water park', 'Postojna Cave train', 'Water park', 'Zagreb for the day', 'Slow day, bikes', 'Water park', 'Last slides, pack', 'Fly home'],
     june: { temp: 28, rain: 5 },
   },
+  {
+    id: 'dominicana', name: 'Puerto Plata', country: 'Dominican Republic', style: 'All-inclusive package', art: 'dominicana', town: 'Puerto Plata',
+    code: 'POP', tz: 0, late: 0, when: 'Price for the 20th only.',
+    best: 'Flight, resort and meals in one low price',
+    catch: 'Reviews of the food are mixed',
+    flights: [
+      { id: 'ts-emo', n: 'Air Transat, nonstop', p: 0, pack: 1, h: 4.5, s: 0, d: ['2027-06-20', '2027-07-04'] },
+      { id: 'ts-vh', n: 'Air Transat, nonstop', p: 0, pack: 1, h: 4.5, s: 0, d: ['2027-06-20', '2027-07-03'] },
+    ],
+    stays: [
+      { id: 'emotions', pack: 1, d: ['2027-06-20', '2027-07-04'], n: 'Emotions by Hodelpa, 5 pools, kids’ club', note: 'Flights, meals and airport transfer included. Ask about the refund rules.', p: 8396, score: 4.5, r: {} },
+      { id: 'ventana', pack: 1, d: ['2027-06-20', '2027-07-03'], n: 'VH Gran Ventana, 3 pools, kids’ club', note: 'One night less. Flights and meals included. Ask about the refund rules.', p: 7366, score: 4.2, r: { food: 5, pool: 7 }, why: { food: 'Four restaurants, simpler resort', pool: 'Three pools' } },
+    ],
+    cost: { food: [120, 'Meals are included, airport snacks'], act: [450, 'Monkeyland, boat trip, old town'], local: [120, 'Taxis for outings'], extra: [340, 'Bags, tips, insurance'] },
+    rate: { food: 6, kids: 8, weather: 7, visits: 7, security: 6, beach: 8, pool: 9 },
+    why: { food: 'Seven restaurants, but mixed reviews', kids: 'Kids’ club from age 4, climbing wall, mini golf', weather: '31°C, about 6 rainy days in 15', visits: 'Old fort, monkeys, glass-bottom boat', security: 'Canada: high caution, but not a zone to avoid', beach: 'Golden sand on site, warm sea', pool: 'Five pools' },
+    visits: [['San Felipe fort', 'Cannons and sea views, 15 minutes by taxi'], ['Monkeyland', 'Little monkeys climb on your shoulders'], ['Old town', 'Painted wooden houses and ice cream']],
+    days: ['Fly, first swim', 'Beach and kids’ club', 'Pool day', 'Old town and San Felipe fort', 'Beach day', 'Monkeyland', 'Slow pool day', 'Sosúa beach, glass-bottom boat', 'Kids’ club, time for two', 'Mini golf and climbing wall', 'Beach day', 'Old town for ice cream', 'Pool day', 'Last swim, pack', 'Fly home'],
+    june: { temp: 31, rain: 6, sea: 28 },
+  },
 ];
 
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n));

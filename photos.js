@@ -114,6 +114,12 @@ const PHOTOS = {
     {"f": "slovenia-2", "w": 1200, "name": "Ljubljana", "alt": "Green dragon on the Dragon Bridge", "by": "Thomas Ledl", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Dragons_Bridge,_Ljubljana_1.jpg"},
     {"f": "slovenia-3", "w": 1200, "name": "Mokrice Castle", "alt": "Castle near Terme Čatež", "by": "Janezdrilc", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Mokrice_Castle_37.jpg"},
   ],
+  "dominicana": [
+    {"f": "dominicana-0", "w": 1200, "name": "Sosúa", "alt": "Blue sea and small beaches, seen from the air", "by": "Alub70", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:City_of_Sosua,_Dominican_Republic,_Aerial_View.jpg"},
+    {"f": "dominicana-1", "w": 1200, "name": "San Felipe fort", "alt": "Old cannons on the wall of the fort", "by": "Scotia", "lic": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:Coastal_defence_cannon_-_panoramio.jpg"},
+    {"f": "dominicana-2", "w": 822, "name": "Monkeyland", "alt": "Small squirrel monkey with its hand on its mouth", "by": "Alex Guillaume alx2bgx", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Dominican_Republic_(Unsplash_0MC0o-xLucM).jpg"},
+    {"f": "dominicana-3", "w": 1200, "name": "Old town", "alt": "Green wooden house with a balcony and a flag", "by": "Cheposo", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Casa_Museo_General_Luper%C3%B3n.jpg"},
+  ],
   "split": [
     {"f": "split-0", "w": 897, "name": "Valladolid", "alt": "Old convent in Valladolid under a blue sky", "by": "Michael McCullough", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Monastery_of_San_Bernardino_de_Siena,_Valladolid,_Mexico.jpg"},
     {"f": "split-1", "w": 1200, "name": "Cenote Zací", "alt": "Swimmers in a deep round pool with hanging plants", "by": "Álvaro de la Paz Franco", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Cenote_Zaci_11.jpg"},
