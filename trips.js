@@ -324,6 +324,53 @@ const TRIPS = [
     days: ['Overnight flight', 'Land in Palma, drive north, early night', 'Beach and pool', 'Alcúdia’s old walls and ice cream', 'Beach day, paella on the sand', 'Caves of Drach and their lake', 'Slow pool day', 'Wooden tram in Sóller', 'Beach day', 'Hidropark water park', 'S’Albufera, birds and easy bikes', 'Boat trip from Alcúdia', 'Pollença steps, tapas at night', 'Last beach day, pack', 'Fly home'],
     june: { temp: 30, rain: 1, sea: 25 },
   },
+  {
+    id: 'bali', name: 'Bali', country: 'Indonesia', style: 'Villa with private pool in Sanur', art: 'bali', town: 'Sanur',
+    code: 'DPS', tz: 12, late: 1, when: 'The 21st is the best day. The connection in Seoul is short.',
+    best: 'Private pool, calm beach, animals and rice fields',
+    catch: 'About 29 hours to get there, 12 hours of jet lag',
+    flights: [
+      { id: 'dl-dps', n: 'Delta and Korean Air, 2 stops', p: 1923, h: 28.8, s: 2, d: ['2027-06-21', '2027-07-05'] },
+      { id: 'ek-dps', n: 'Emirates, 1 stop', p: 2586, h: 24.2, s: 1, d: ['2027-06-21', '2027-07-05'] },
+    ],
+    stays: [
+      { id: 'stylish', air: '1079657086280655700', n: 'Pool villa near Mertasari, 2 bedrooms, private pool', note: 'Free cancellation until 16 June. The beach is 10 minutes by scooter or taxi.', p: 1304, score: 4.92, r: { beach: 5 }, why: { beach: '10-minute ride to calm, shallow water' } },
+      { id: 'lenny', air: '21573678', n: 'Lenny Villa, 3 bedrooms, private pool', note: 'Free cancellation until 22 May. The beach is a 15-minute walk.', p: 2124, score: 4.89, r: {} },
+      { id: 'bumiayu', q: 'villa bumiayu 3', n: 'Villa Bumiayu 3, 2 bedrooms, private pool', note: 'Free cancellation until 20 June. The beach is a 14-minute walk.', p: 2410, score: 9.3, r: {} },
+      { id: 'taksu', n: 'Taksu Sanur Hotel, family room, breakfast', note: 'Free cancellation until 16 June. The beach is a 10-minute walk.', p: 2991, score: 8.8, r: { pool: 8 }, why: { pool: 'Shared hotel pool' } },
+    ],
+    cost: { food: [1150, 'Eating out is cheap'], act: [600, 'Safari park, bird park, driver days'], local: [350, 'Taxis, airport transfers'], extra: [620, 'Visas, Bali tax, bags, insurance'] },
+    rate: { food: 8, kids: 8, weather: 9, visits: 9, security: 6, beach: 7, pool: 10 },
+    why: { food: 'Mild rice and noodle dishes, beach cafés', kids: 'Safari and bird parks, cafés with play areas', weather: '30°C, dry season, about 3 rainy days in 15', visits: 'Rice terraces, temples, animals', security: 'Canada: high caution in all of Indonesia', beach: 'Calm and shallow behind a reef', pool: 'Your own private pool' },
+    visits: [['Bali Safari', 'Animals by safari bus, then the rides'], ['Tegallalang rice terraces', 'Short walk among green steps'], ['Bali Bird Park', 'Parrots, pelicans and easy paths']],
+    eat: [['Byrdhouse Beach Club, Sanur', 'On the beach, with kids’ activities'], ['Shotgun Social, Sanur', 'Room to play, face painting on Sundays'], ['Pier Eight, Sanur', 'Play area on the sand']],
+    days: ['Early flight, long travel day', 'Land close to midnight', 'Sleep in, pool day', 'Sanur beach and seaside path', 'Bali Bird Park', 'Pool and beach', 'Bali Safari', 'Slow pool day', 'Tegallalang rice terraces and Ubud', 'Beach day, dinner on the sand', 'Bikes along the sea path', 'Tanah Lot temple at sunset', 'Pool day, early night', 'Last beach day, pack', 'Fly home'],
+    june: { temp: 30, rain: 3, sea: 27 },
+  },
+  {
+    id: 'kefalonia', name: 'Kefalonia', country: 'Greece', style: 'Apartment near the beach', art: 'kefalonia', town: 'Kefalonia',
+    code: 'EFL', tz: 7, late: 1, when: 'The 21st is the cheapest of the three days.',
+    best: 'Boat in a cave lake, sea turtles, blue bays',
+    catch: 'Flights and stays are over budget, you need a car',
+    flights: [
+      { id: 'lh-efl', n: 'Lufthansa and Discover, 1 stop', p: 1901, h: 13.1, s: 1, d: ['2027-06-21', '2027-07-05'] },
+      { id: 'ac-efl', n: 'Air Canada and Discover, 1 stop', p: 1980, h: 12.4, s: 1, d: ['2027-06-20', '2027-07-04'] },
+    ],
+    stays: [
+      { id: 'metaxatos', town: 'Lassi Kefalonia', q: 'Metaxatos Apartments', n: 'Metaxatos, family room, pool, playground', note: 'Free cancellation until 31 May. One room of 30 m², beach a 5-minute walk.', p: 2806, score: 9.0, r: { kids: 7 }, why: { kids: 'Playground on site, turtles in the harbour' } },
+      { id: 'natalie', town: 'Skala Kefalonia', n: 'Natalie’s Hotel, family studio, pool', q: 'Natalie\'s Hotel', note: 'Free cancellation until 31 May. Small studio, beach an 8-minute walk.', p: 3214, score: 8.8, r: {} },
+      { id: 'despina', town: 'Lassi Kefalonia', q: 'Despina Studios and Apartments', n: 'Despina, 2 bedrooms, sea view, no pool', note: 'Free cancellation until 20 June. The beach is an 8-minute walk.', p: 3406, score: 9.5, r: { pool: 0 }, why: { pool: 'No pool' } },
+      { id: 'ville', air: '1178943037293340444', n: 'Villehardouin farm, apartment, 300 m from beach', note: 'Only 6 reviews so far. Free cancellation until 22 May. Near the airport.', p: 2949, score: 5, r: {} },
+      { id: 'elaion', air: '17118353', n: 'Elaion, 2 bedrooms, sea view, shared pool', note: 'Free cancellation until 22 May. You drive to the beach.', p: 3024, score: 4.94, r: { beach: 7 }, why: { beach: 'Short drive to sandy beaches' } },
+    ],
+    cost: { food: [1800, 'Tavernas most nights'], act: [420, 'Cave boats, a day at sea'], local: [1000, 'Car for 2 weeks, gas'], extra: [340, 'Bags, insurance, phone data'] },
+    rate: { food: 8, kids: 6, weather: 9, visits: 8, security: 9, beach: 9, pool: 7 },
+    why: { food: 'Fresh fish and simple taverna cooking', kids: 'Turtles, caves and beaches, no kids’ club', weather: '27°C, about 2 rainy days in 15', visits: 'Cave lake, turtles, cliff villages', security: 'Canada: normal precautions', beach: 'Sandy and calm near Lassi and Skala', pool: 'Shared pool' },
+    visits: [['Melissani cave', 'Row across a blue underground lake'], ['Antisamos beach', 'Clear bay, 10 minutes from the cave'], ['Myrtos viewpoint', 'The famous bay, best seen from above']],
+    eat: [['Nefeli, Lassi', 'A favourite of families with kids'], ['Phaedra, Lassi', 'Prawns, stuffed aubergine, vine leaves'], ['Sto Psito, Lassi', 'Greek food with a view']],
+    days: ['Overnight flight', 'Land late in the afternoon, early night', 'Beach and pool', 'Turtles in Argostoli harbour', 'Makris Gialos beach', 'Melissani cave, swim at Antisamos', 'Slow pool day', 'Myrtos viewpoint and Assos village', 'Beach day', 'Boat day', 'Pool, taverna by the sea', 'Fiskardo harbour, ice cream', 'Skala’s long beach', 'Last beach day, pack', 'Fly home'],
+    june: { temp: 27, rain: 2, sea: 22 },
+  },
 ];
 
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n));

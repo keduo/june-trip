@@ -42,6 +42,18 @@ const PHOTOS = {
     {"f": "mallorca-2", "w": 1182, "name": "Sóller tram", "alt": "Orange wooden tram beside palm trees and a beach", "by": "Marc Ryckaert (MJJR)", "lic": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:Tranvia_de_Soller_R04.jpg"},
     {"f": "mallorca-3", "w": 1200, "name": "Alcúdia old town", "alt": "Families at café tables under parasols on a stone square", "by": "Sergiy Galyonkin from Raleigh, USA", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Alcudia,_the_old_town_(35812214521).jpg"},
   ],
+  "bali": [
+    {"f": "bali-0", "w": 1200, "name": "Sanur beach", "alt": "Outrigger boats on calm water at sunrise", "by": "Danangtrihartanto", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Morning_in_Sanur_Beach,_Bali.jpg"},
+    {"f": "bali-1", "w": 1134, "name": "Bali Safari", "alt": "Colourful carousel under palm trees", "by": "William Cho", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Bali_Safari_%26_Marine_Park_(2689718786).jpg"},
+    {"f": "bali-2", "w": 1200, "name": "Tegallalang rice terraces", "alt": "Green rice terraces dotted with palm trees", "by": "Vyacheslav Argenberg", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Rice_terraces,_Bali.jpg"},
+    {"f": "bali-3", "w": 1200, "name": "Bali Bird Park", "alt": "Pelicans fishing in a dark pond", "by": "Christophe95", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Pelicans_at_Bali_Bird_Park.jpg"},
+  ],
+  "kefalonia": [
+    {"f": "kefalonia-0", "w": 1200, "name": "Myrtos beach", "alt": "Long white beach and bright blue bay below green cliffs", "by": "Tony Hisgett", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Myrtos_Beach_5_(9344634826).jpg"},
+    {"f": "kefalonia-1", "w": 1200, "name": "Melissani cave", "alt": "Small boat on a turquoise lake inside a cave", "by": "Matt Sims", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Melissani_Cave,_Kefalonia_1.jpg"},
+    {"f": "kefalonia-2", "w": 1200, "name": "Antisamos beach", "alt": "Deep blue bay with sailboats under a green hill", "by": "Sztudva Gyöngyi", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Antisamos_-_panoramio_(1).jpg"},
+    {"f": "kefalonia-3", "w": 1200, "name": "Myrtos viewpoint", "alt": "Turquoise bay seen from the cliff road", "by": "Matt Sims", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Myrtos_Beach,_Kefalonia.jpg"},
+  ],
   "split": [
     {"f": "split-0", "w": 897, "name": "Valladolid", "alt": "Old convent in Valladolid under a blue sky", "by": "Michael McCullough", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Monastery_of_San_Bernardino_de_Siena,_Valladolid,_Mexico.jpg"},
     {"f": "split-1", "w": 1200, "name": "Cenote Zací", "alt": "Swimmers in a deep round pool with hanging plants", "by": "Álvaro de la Paz Franco", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Cenote_Zaci_11.jpg"},
