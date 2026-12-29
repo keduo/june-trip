@@ -179,14 +179,14 @@ function patchWeights() {
 /* ---------- trip sheet ---------- */
 const short = x => x.n.split(',')[0] + (x.d ? `, ${when(x)}` : '');
 const plus = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
-const booking = (t, { f, s }) => { const [a, b] = f.d || DATES, i = plus(a, t.late); return 'https://www.booking.com/searchresults.html?' + new URLSearchParams({ ss: (s.q || s.n.split(/[,+(]/)[0].trim()) + ' ' + (s.town || t.town || t.name) + ' ' + t.country, checkin: i, checkout: s.nights || t.nights ? plus(i, s.nights || t.nights) : b, group_adults: 2, no_rooms: 1, selected_currency: 'CAD' }); };
-const airbnb = (t, { f, s }) => { const [a, b] = f.d || DATES, i = plus(a, t.late), n = s.nights || t.nights; return `https://www.airbnb.ca/rooms/${s.air}?` + new URLSearchParams({ check_in: n ? plus(i, n) : i, check_out: b, adults: 2, children: 2 }); };
+const booking = (t, { f, s }) => { const [a, b] = f.d || DATES, i = plus(a, s.late ?? t.late); return 'https://www.booking.com/searchresults.html?' + new URLSearchParams({ ss: (s.q || s.n.split(/[,+(]/)[0].trim()) + ' ' + (s.town || t.town || t.name) + ' ' + t.country, checkin: i, checkout: s.nights || t.nights ? plus(i, s.nights || t.nights) : b, group_adults: 2, no_rooms: 1, selected_currency: 'CAD' }); };
+const airbnb = (t, { f, s }) => { const [a, b] = f.d || DATES, i = plus(a, s.late ?? t.late), n = s.nights || t.nights; return `https://www.airbnb.ca/rooms/${s.air}?` + new URLSearchParams({ check_in: n ? plus(i, n) : i, check_out: b, adults: 2, children: 2 }); };
 const packUrl = f => 'https://www.transat.com/en-CA/Results?search=package&origin=YUL&dest=Region-RSUD&duration=13-15&childrenages=5,5&date=' + f.d[0]; // flight and resort sold together
 const site = s => s.pack ? 'Transat' : s.air ? 'Airbnb' : 'Booking.com';
 const parts = (t, s) => s.air && (s.nights || t.nights); // resort on Booking.com, then a home on Airbnb
 const kept = {}; // the last stay looked at on each site, so switching back returns to it
 const out = (u, text) => `<a href="${esc(u)}" target="_blank" rel="noopener">${text}</a>`;
-const flightsUrl = (t, f) => 'https://www.google.com/travel/flights?' + new URLSearchParams({ hl: 'en', gl: 'CA', curr: 'CAD', q: `Flights to ${f.to || t.code || t.name} from YUL on ${(f.d || DATES).join(' through ')}` });
+const flightsUrl = (t, f) => f.ts ? 'https://www.airtransat.com/en-CA/flight-search-result/departure?' + new URLSearchParams({ flightType: 'RT', search: 'flight', gateway: `AIRPORT_YUL-AIRPORT_${t.code}`, date: f.d.join('_'), pax: '2-0-2-0-0', 'children-ages': '5-5' }) : 'https://www.google.com/travel/flights?' + new URLSearchParams({ hl: 'en', gl: 'CA', curr: 'CAD', q: `Flights to ${f.to || t.code || t.name} from YUL on ${(f.d || DATES).join(' through ')}` });
 const mapUrl = (t, n) => 'https://www.google.com/maps/search/?' + new URLSearchParams({ api: 1, query: `${n}, ${n.includes(',') ? '' : t.name + ', '}${t.country === 'Caribbean' ? t.name : t.country}` });
 function costsTab(t, e, o) {
   const max = Math.max(...Object.values(e.cost), 1), sites = ['Booking.com', 'Airbnb'].map(n => [n, t.stays.filter(x => site(x) === n).length]);
