@@ -126,10 +126,10 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 const when = f => { const [[m, a], [n, b]] = (f.d || DATES).map(x => [+x.slice(5, 7), +x.slice(8)]); return m === n ? `${a}–${b} ${MONTHS[n - 1]}` : `${a} ${MONTHS[m - 1]}–${b} ${MONTHS[n - 1]}`; };
 // June 2027 school calendar: last class on Tuesday 22, no class on Friday 11
 const missed = f => { const [a, b] = f.d || DATES; let n = 0; for (let d = 1; d <= 22; d++) { const x = `2027-06-${String(d).padStart(2, '0')}`; if (d !== 11 && x >= a && x <= b && new Date(2027, 5, d).getDay() % 6) n++; } return n; };
-const place = t => t.country ? `${t.country}, ${t.style.charAt(0).toLowerCase() + t.style.slice(1)}` : t.style;
+const place = (t, s) => { const x = s.style || t.style; return t.country ? `${t.country}, ${x.charAt(0).toLowerCase() + x.slice(1)}` : x; };
 function card({ t, e }, i, near = []) {
   const H = i ? 'h3' : 'h1', s = Math.round(e.score);
-  const name = `<${H}><button data-open="${esc(t.id)}">${i ? `${i + 1}. ${esc(t.name)}` : `${esc(t.name)} is your best match`}</button></${H}><p class="sub">${esc(place(t))}${t.own ? '' : `<span class="when">${when(e.f)}, misses ${missed(e.f)} school days</span>`}</p>`;
+  const name = `<${H}><button data-open="${esc(t.id)}">${i ? `${i + 1}. ${esc(t.name)}` : `${esc(t.name)} is your best match`}</button></${H}><p class="sub">${esc(place(t, e.s))}${t.own ? '' : `<span class="when">${when(e.f)}, misses ${missed(e.f)} school days</span>`}</p>`;
   const score = `<div class="score" aria-label="Score ${s} percent">${s}<small>%</small></div>`;
   return `<article class="card" data-id="${esc(t.id)}"><div class="pic">${img(photos(t)[0], i, '', !i)}</div><div class="body">
     ${i ? `<div class="head"><div>${name}</div>${score}</div>` : `${score}<div>${name}</div>`}
@@ -137,7 +137,7 @@ function card({ t, e }, i, near = []) {
     ${e.fails.length ? `<p class="fail">Fails a must-have: ${esc(e.fails.join(', '))}</p>` : ''}
     <p class="cost"><b>${cash(e.total)}</b> ${gapText(e.total)}</p>
     ${near.length ? `<p class="near">Almost tied with ${esc(near.length > 1 ? near.slice(0, -1).join(', ') + ' and ' + near.at(-1) : near[0])}</p>` : ''}
-    ${t.best ? `<p class="pt">${esc(t.best)}</p><p class="pt no">${esc(t.catch)}</p>` : ''}
+    ${t.best ? `<p class="pt">${esc(e.s.best || t.best)}</p><p class="pt no">${esc(e.s.catch || t.catch)}</p>` : ''}
     <div class="acts">${i ? '<span class="more" aria-hidden="true">See costs</span>' : `<button class="btn" data-open="${esc(t.id)}">See costs and details</button>`}
     <label class="pick"><input type="checkbox" data-cmp="${esc(t.id)}" aria-label="Compare ${esc(t.name)}" ${compare.includes(t.id) ? 'checked' : ''}>Compare</label></div>
   </div></article>`;
@@ -228,7 +228,7 @@ function drawSheet() {
   const o = state.trips[t.id] || {}, e = ev(t), top = $('sheet').scrollTop, left = $('reel')?.dataset.t === t.id ? $('reel').scrollLeft : 0;
   const tabs = [['costs', 'Costs'], ['score', 'Score'], ['do', 'Plan']];
   fill($('sheet'), `<button class="x" data-close aria-label="Close">✕</button>${gallery(t)}<div class="in">
-    <div class="head"><div>${t.own ? `<h2 id="sh-name" hidden>${esc(t.name)}</h2><input class="text" id="own-name" maxlength="40" value="${esc(o.own.name)}" placeholder="Name this trip" aria-label="Trip name" style="font-size:20px;font-weight:700">` : `<h2 id="sh-name">${esc(t.name)}</h2>`}<p class="sub">${esc(place(t))}</p></div>
+    <div class="head"><div>${t.own ? `<h2 id="sh-name" hidden>${esc(t.name)}</h2><input class="text" id="own-name" maxlength="40" value="${esc(o.own.name)}" placeholder="Name this trip" aria-label="Trip name" style="font-size:20px;font-weight:700">` : `<h2 id="sh-name">${esc(t.name)}</h2>`}<p class="sub">${esc(place(t, e.s))}</p></div>
     <div class="score"><span id="sh-score"></span><small>%</small></div></div>
     <div class="tabs" role="tablist">${tabs.map(([k, n]) => `<button role="tab" id="tab-${k}" aria-controls="pane" aria-selected="${k === tab}" tabindex="${k === tab ? 0 : -1}" data-tab="${k}">${n}</button>`).join('')}</div>
     <div id="pane" role="tabpanel" aria-labelledby="tab-${tab}">${tab === 'costs' ? costsTab(t, e, o) : tab === 'score' ? scoreTab(t, e, o) : doTab(t, e)}</div>

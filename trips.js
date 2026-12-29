@@ -4,6 +4,7 @@
 // Every trip leaves on 19, 20 or 21 June. Costa Dorada stays include about $45 of tourist tax that Booking.com leaves out.
 // late = days between take-off and check-in. bag = extra bag fees of a low-cost airline. to = airport, when it is not the trip's usual one.
 // On a stay: air = Airbnb room number (guest score out of 5), none = Booking.com (out of 10). In a two-part stay the Airbnb is the second part. why = reasons that differ from the trip's.
+// The first stay is where a trip starts: the best score, unless another costs far more. style, best and catch on a stay replace the trip's.
 // nights = nights at the first place, q and town = what to search on Booking.com, c = costs and days = plan that differ from the trip's.
 
 const PEOPLE = 4;
@@ -69,10 +70,10 @@ const TRIPS = [
       { id: 'copa', n: 'Copa, 1 stop, daytime', p: 949, h: 10.3, s: 1 },
     ],
     stays: [
+      { id: 'quiet', air: '53749090', n: 'Quiet Villa, 2 bedrooms, private pool', note: 'Free cancellation until 14 June.', p: 2458, score: 4.86, r: { pool: 9 } },
       { id: 'solar', n: 'Solar Verde Villa, 2 bedrooms, private pool', note: 'Free cancellation until 14 June.', p: 3138, score: 9.0, r: { pool: 9 } },
       { id: 'turtle', n: 'Green Turtle Eco Lodge, 2 bedrooms', note: 'Free cancellation until 5 June.', p: 2891, score: 8.2, r: { pool: 7 } },
       { id: 'malvales', n: 'Malvales Resort, 2 bedrooms', note: 'Free cancellation until 20 May.', p: 3792, score: 9.3, r: {} },
-      { id: 'quiet', air: '53749090', n: 'Quiet Villa, 2 bedrooms, private pool', note: 'Free cancellation until 14 June.', p: 2458, score: 4.86, r: { pool: 9 } },
       { id: 'seaturtle', air: '1358081111780629970', n: 'The Sea Turtle, 2 bedrooms, shared pool', note: 'Free cancellation until 14 June. Two minutes from Caracas Bay beach.', p: 2628, score: 4.96, r: { pool: 7 } },
     ],
     cost: { food: [2150, 'Restaurants cost more here'], act: [450, 'Aquarium, turtle beach, caves'], local: [1200, 'Car for 2 weeks, gas'], extra: [320, 'Bags, insurance, phone data'] },
@@ -138,15 +139,17 @@ const TRIPS = [
       { id: 'ts-cun', n: 'Air Transat, nonstop', p: 876, h: 5.3, s: 0, d: ['2027-06-19', '2027-07-03'] },
     ],
     stays: [
+      { id: 'playacar', air: '1399617453764215011', n: 'Playacar condo, 2 bedrooms, meals not included', note: 'Free cancellation until 19 May. The beach is a 5-minute ride.', p: 2438, score: 4.93, r: { food: 8, kids: 5, visits: 6, pool: 8 },
+        c: { food: [1800, 'Breakfast at home, meals out in Playa'], local: [450, 'Airport transfer, taxis'] },
+        style: 'Condo with pool, near the beach', best: 'Shortest flight, tacos and cafés close by', catch: 'No kids’ club, humid, seaweed on the beach',
+        why: { food: 'Tacos, seafood and cafés in town', kids: 'Pool and beach, no kids’ club', visits: 'Walk or ride to town, day trips by van', beach: '5-minute ride, seaweed likely in June', pool: 'Shared pool right outside the door' } },
       { id: 'maroma', n: 'Catalonia Playa Maroma, better beach', note: 'Free cancellation until 13 June.', p: 5028, score: 8.0, r: { beach: 7, kids: 7 } },
       { id: 'haciendas', n: 'Royal Haciendas, suite, weak beach', note: 'Cheapest rate, no refund.', p: 6510, score: 8.5, r: { beach: 3, kids: 8 } },
       { id: 'ocean', n: 'Ocean Riviera Paradise, suite', note: 'Cheapest rate, no refund.', p: 8221, score: 8.6, r: {} },
       { id: 'paradisus', n: 'Paradisus Playa del Carmen, better food', note: 'Cheapest rate, no refund.', p: 9739, score: 8.4, r: { food: 8 } },
-      { id: 'playacar', air: '1399617453764215011', n: 'Playacar condo, 2 bedrooms, meals not included', note: 'Free cancellation until 19 May. The beach is a 5-minute ride.', p: 2438, score: 4.93, r: { food: 8, kids: 5, visits: 6, pool: 8 },
-        c: { food: [1800, 'Breakfast at home, meals out in Playa'], local: [450, 'Airport transfer, taxis'] },
-        why: { food: 'Tacos, seafood and cafés in town', kids: 'Pool and beach, no kids’ club', visits: 'Walk or ride to town, day trips by van', beach: '5-minute ride, seaweed likely in June', pool: 'Shared pool right outside the door' } },
       { id: 'akumal', air: '776265733588709721', n: 'Bougainvillea condo, Akumal, 2 bedrooms, meals not included', note: 'Free cancellation until 19 May. You need a car.', p: 1493, score: 4.93, r: { food: 7, kids: 5, visits: 7, pool: 8 },
         c: { food: [1800, 'Breakfast at home, simple meals out'], local: [1000, 'Car for 2 weeks, gas'] },
+        style: 'Condo by the sea', best: 'Shortest flight, turtles and cenotes close by', catch: 'No kids’ club, humid, seaweed on the beach',
         why: { food: 'Small local places, your own kitchen', kids: 'Turtles nearby, no kids’ club', visits: 'Turtles, Tulum and cenotes close by', beach: 'By the sea, seaweed likely in June', pool: 'Shared pools, one by the ocean' } },
     ],
     cost: { food: [120, 'Meals are included, airport snacks'], act: [480, 'Cenote day, Tulum ruins, boat trip'], local: [160, 'Private airport transfer'], extra: [340, 'Bags, tips, insurance'] },
@@ -190,18 +193,18 @@ const TRIPS = [
       { id: 'ts-cun', n: 'Air Transat, nonstop', p: 876, h: 5.3, s: 0, d: ['2027-06-19', '2027-07-03'] },
     ],
     stays: [
+      { id: 'maroma-luna', air: '1063786636167891597', n: 'Catalonia Playa Maroma + Quinta Luna, garden cottage', note: 'Both have free cancellation, the resort until 13 June. The cottage is 10 minutes from town.', p: 3402, score: 4.98, r: { beach: 6, kids: 7 } },
       { id: 'maroma-house', n: 'Catalonia Playa Maroma + pool house', note: 'Both have free cancellation, the resort until 13 June.', p: 3843, score: 8.0, r: { beach: 6, kids: 7 } },
       { id: 'haciendas-house', n: 'Royal Haciendas + pool house', note: 'Cheapest rate, resort part has no refund.', p: 4414, score: 8.5, r: { beach: 3 } },
       { id: 'riu-house', n: 'Riu Playacar + pool house', note: 'Both have free cancellation, the resort until 15 June.', p: 6399, score: 8.8, r: { beach: 6 } },
-      { id: 'maroma-luna', air: '1063786636167891597', n: 'Catalonia Playa Maroma + Quinta Luna, garden cottage', note: 'Both have free cancellation, the resort until 13 June. The cottage is 10 minutes from town.', p: 3402, score: 4.98, r: { beach: 6, kids: 7 } },
       { id: 'maroma-bikes', air: '555587446264899926', n: 'Catalonia Playa Maroma + house with pool and bikes', note: 'Both have free cancellation, the resort until 13 June.', p: 3623, score: 4.97, r: { beach: 6, kids: 7 } },
     ],
     cost: { food: [940, 'Included at resort, then local places'], act: [600, 'Cenotes, ruins, flamingo boat'], local: [600, 'Transfer, then car for 8 days'], extra: [340, 'Bags, tips, insurance'] },
     rate: { food: 8, kids: 8, weather: 5, visits: 9, security: 6, beach: 5, pool: 9 },
-    why: { food: 'Decent resort, then real Yucatán cooking', kids: 'Kids’ club for a week, cenotes after', weather: '30 to 33°C, humid, rain about 8 days in 15', visits: 'Cenotes, pyramids, flamingos', security: 'Canada: high caution, but not a zone to avoid', beach: 'Beach for 7 nights, then inland', pool: 'Resort pools, then your own' },
+    why: { food: 'Decent resort, then real Yucatán cooking', kids: 'Kids’ club for a week, cenotes after', weather: '30 to 33°C, humid, rain about 8 days in 15', visits: 'Cenotes, pyramids, flamingos', security: 'Canada: high caution, but not a zone to avoid', beach: 'Beach for 7 nights, then inland', pool: 'Resort pools, then one at the house' },
     visits: [['Cenote Zací', 'Swim in a cave pool right in town'], ['Ek Balam', 'Quiet jungle pyramid'], ['Río Lagartos', 'Boat ride to see flamingos']],
     eat: [['El Mesón del Marqués, Valladolid', 'Yucatán classics in a leafy courtyard'], ['Echate un Taco, Valladolid', 'Slow-cooked pork tacos, closed Sundays'], ['El Atrio del Mayab, Valladolid', 'Platters to share, so kids can taste']],
-    days: ['Morning flight, afternoon swim', 'Beach and kids’ club', 'Shallow cenote near the resort', 'Pool day', 'Tulum ruins at opening time', 'Beach, movie night', 'Last resort day', 'Drive to Valladolid, Cenote Zací', 'Ek Balam pyramid, your own pool', 'Flamingo boat at Río Lagartos', 'Slow day, old town and ice cream', 'Chichén Itzá early, tacos at night', 'Quiet cenote, then your pool', 'Izamal, the yellow town', 'Drive to Cancún, fly home'],
+    days: ['Morning flight, afternoon swim', 'Beach and kids’ club', 'Shallow cenote near the resort', 'Pool day', 'Tulum ruins at opening time', 'Beach, movie night', 'Last resort day', 'Drive to Valladolid, Cenote Zací', 'Ek Balam pyramid, then the pool', 'Flamingo boat at Río Lagartos', 'Slow day, old town and ice cream', 'Chichén Itzá early, tacos at night', 'Quiet cenote, then the pool', 'Izamal, the yellow town', 'Drive to Cancún, fly home'],
     june: { temp: 32, rain: 8, sea: 29 },
   },
   {
@@ -214,10 +217,10 @@ const TRIPS = [
       { id: 'qr-usm', n: 'Qatar Airways, 2 stops', p: 2872, h: 25.4, s: 2 },
     ],
     stays: [
+      { id: 'coconut', air: '24439732', n: 'Family villa, 3 bedrooms, private pool', note: 'Free cancellation until 20 June. The beach is a 10-minute walk.', p: 2456, score: 4.81, r: {}, why: { beach: '10-minute walk to a calm bay' } },
       { id: 'valentine', n: 'Valentine Village, 3-bedroom villa, private pool', note: 'Price when signed in to Booking.com. Free cancellation until 7 June.', p: 3648, score: 9.1, r: {} },
       { id: 'seadance', n: 'Sea Dance, 2-bedroom pool villa, breakfast', note: 'Price when signed in to Booking.com, no refund.', p: 5077, score: 8.9, r: {} },
       { id: 'melia', n: 'Meliá, suite on the beach, breakfast', note: 'Cheapest rate, no refund.', p: 9950, score: 8.9, r: { kids: 8, beach: 9, pool: 9 } },
-      { id: 'coconut', air: '24439732', n: 'Family villa, 3 bedrooms, private pool', note: 'Free cancellation until 20 June. The beach is a 10-minute walk.', p: 2456, score: 4.81, r: {} },
       { id: 'plailaem', air: '1240614148168658305', n: 'Plai Laem villa, 2 bedrooms, private pool', note: 'Free cancellation until 22 May. The beach is 150 m away. Electricity is extra.', p: 3195, score: 4.93, r: { beach: 8 } },
     ],
     cost: { food: [1150, 'Eating out is cheap'], act: [500, 'Elephant sanctuary, island boat day'], local: [280, 'Taxis'], extra: [400, 'Bags, insurance, phone data'] },
@@ -235,10 +238,10 @@ const TRIPS = [
       { id: 'ts-fdf', n: 'Air Transat, nonstop', p: 921, h: 5.8, s: 0 },
     ],
     stays: [
+      { id: 'kady-air', air: '1238145', n: 'Kay Kady, 2 bedrooms, sea view', note: 'Looks like the one on Booking.com, with 31 reviews here. Free cancellation until 20 May.', p: 2033, score: 4.77, r: {} },
       { id: 'kady', q: 'KAY KADY vue mer piscine proche plage', n: 'Kay Kady, 2 bedrooms, sea view', note: 'Only 6 reviews so far. Free cancellation until 22 May.', p: 2062, score: 9.2, r: {} },
       { id: 'residence', q: 'Location saisonnière dans résidence avec piscine', n: 'Anse à l’Âne apartment, 2 small bedrooms', note: 'Free cancellation until 20 May.', p: 2172, score: 9.2, r: {} },
       { id: 'reve', n: 'Séjour de Rêve, 2 bedrooms by the beach', note: 'Free cancellation until 20 April.', p: 2674, score: 9.4, r: {} },
-      { id: 'kady-air', air: '1238145', n: 'Kay Kady, 2 bedrooms, sea view', note: 'Looks like the one on Booking.com, with 31 reviews here. Free cancellation until 20 May.', p: 2033, score: 4.77, r: {} },
       { id: 'eden', air: '49415078', n: 'Ti Eden Créole, 2 bedrooms, 50 m from beach', note: 'Small, made for 2 adults and 2 children. Partial refund until 12 June.', p: 2190, score: 4.95, r: {} },
     ],
     cost: { food: [2150, 'Beach grills, some meals at home'], act: [450, 'Turtle boat trip, gardens'], local: [1000, 'Car for 2 weeks, gas'], extra: [340, 'Bags, insurance, phone data'] },
@@ -258,10 +261,10 @@ const TRIPS = [
       { id: 'ts-ptp', n: 'Air Transat, nonstop', p: 839, h: 5.5, s: 0, d: ['2027-06-19', '2027-07-03'] },
     ],
     stays: [
+      { id: 'crystal', air: '735409516074700988', n: 'Crystal Beach, 2 bedrooms, on the beach, kids’ pool', note: 'Free cancellation until 19 May. In Saint-François, about 20 minutes from Sainte-Anne.', p: 1576, score: 4.88, r: {}, style: 'Apartment on the beach', best: 'Nonstop, right on the beach, French-speaking', why: { kids: 'Kids’ pool, beach at the door, rainforest zoo', beach: 'Right on the sand, seaweed possible in June', pool: 'Two pools, one shallow for kids' } },
       { id: 'tcho', n: 'Gîtes Kaz Tchò, 2-bedroom house', note: 'Free cancellation until 19 May. The beach is a 14-minute walk.', p: 1344, score: 8.9, r: { kids: 6, beach: 6, pool: 7 } },
       { id: 'surlaplage', n: 'Sur la Plage, 2 bedrooms, playground', note: 'Cheapest rate, no refund.', p: 2922, score: 8.6, r: {} },
       { id: 'macloa', n: 'Ti Macloa, 2 bedrooms on the beach', note: 'Free cancellation until 19 May.', p: 4095, score: 8.9, r: { kids: 6 } },
-      { id: 'crystal', air: '735409516074700988', n: 'Crystal Beach, 2 bedrooms, on the beach, kids’ pool', note: 'Free cancellation until 19 May. In Saint-François, about 20 minutes from Sainte-Anne.', p: 1576, score: 4.88, r: {}, why: { kids: 'Kids’ pool, beach at the door, rainforest zoo', beach: 'Right on the sand, seaweed possible in June', pool: 'Two pools, one shallow for kids' } },
       { id: 'coco', air: '1300151051152223700', n: 'Villa Coco Cozy, 2 bedrooms, sea view', note: 'Partial refund until 19 May. You drive to the beach.', p: 2223, score: 5, r: { kids: 6, beach: 5, pool: 7 }, why: { kids: 'Rainforest zoo and lagoons by car', beach: 'Short drive', pool: 'Shared pool' } },
     ],
     cost: { food: [2150, 'Creole restaurants, some meals at home'], act: [480, 'Zoo, aquarium, island boats'], local: [970, 'Car for 2 weeks, gas'], extra: [340, 'Bags, insurance, phone data'] },
