@@ -36,6 +36,12 @@ const PHOTOS = {
     {"f": "sls-2", "w": 1200, "name": "Isla Mujeres by golf cart", "alt": "Row of golf carts to rent in front of a colourful building", "by": "Larry D. Moore", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Golf_Cart_Rental_Business_Isla_Mujeres_2022.jpg"},
     {"f": "sls-3", "w": 1200, "name": "El Meco", "alt": "Small Maya pyramid with stone stairs on green grass", "by": "Rodrigo Pérez González", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:The_Castle_at_El_Meco_2.jpg"},
   ],
+  "mallorca": [
+    {"f": "mallorca-0", "w": 1200, "name": "Playa de Muro", "alt": "Long pale beach and turquoise sea seen from above", "by": "YarosSyubayev", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Platja_de_Muro_Beach,_Mallorca.jpg"},
+    {"f": "mallorca-1", "w": 1200, "name": "Caves of Drach", "alt": "Cave full of stalactites above a lit blue lake", "by": "Steffen Mokosch", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Martel_Lake_Coves_del_Drac_Porto_Cristo_Mallorca.jpg"},
+    {"f": "mallorca-2", "w": 1182, "name": "Sóller tram", "alt": "Orange wooden tram beside palm trees and a beach", "by": "Marc Ryckaert (MJJR)", "lic": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:Tranvia_de_Soller_R04.jpg"},
+    {"f": "mallorca-3", "w": 1200, "name": "Alcúdia old town", "alt": "Families at café tables under parasols on a stone square", "by": "Sergiy Galyonkin from Raleigh, USA", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Alcudia,_the_old_town_(35812214521).jpg"},
+  ],
   "split": [
     {"f": "split-0", "w": 897, "name": "Valladolid", "alt": "Old convent in Valladolid under a blue sky", "by": "Michael McCullough", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Monastery_of_San_Bernardino_de_Siena,_Valladolid,_Mexico.jpg"},
     {"f": "split-1", "w": 1200, "name": "Cenote Zací", "alt": "Swimmers in a deep round pool with hanging plants", "by": "Álvaro de la Paz Franco", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Cenote_Zaci_11.jpg"},

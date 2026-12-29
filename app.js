@@ -122,9 +122,10 @@ function undo() {
 
 /* ---------- ranking ---------- */
 const gapText = (total) => { const d = budget() - total; return d >= 0 ? `<span>${cash(d)} under budget</span>` : `<span class="over">${cash(-d)} over budget</span>`; };
-const when = f => { const [a, b] = (f.d || DATES).map(x => +x.slice(8)); return `${a}–${b} June`; };
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const when = f => { const [[m, a], [n, b]] = (f.d || DATES).map(x => [+x.slice(5, 7), +x.slice(8)]); return m === n ? `${a}–${b} ${MONTHS[n - 1]}` : `${a} ${MONTHS[m - 1]}–${b} ${MONTHS[n - 1]}`; };
 // June 2027 school calendar: last class on Tuesday 22, no class on Friday 11
-const missed = f => { const [a, b] = (f.d || DATES).map(x => +x.slice(8)); let n = 0; for (let d = a; d <= Math.min(b, 22); d++) if (d !== 11 && new Date(2027, 5, d).getDay() % 6) n++; return n; };
+const missed = f => { const [a, b] = f.d || DATES; let n = 0; for (let d = 1; d <= 22; d++) { const x = `2027-06-${String(d).padStart(2, '0')}`; if (d !== 11 && x >= a && x <= b && new Date(2027, 5, d).getDay() % 6) n++; } return n; };
 const place = t => t.country ? `${t.country}, ${t.style.charAt(0).toLowerCase() + t.style.slice(1)}` : t.style;
 function card({ t, e }, i, near = []) {
   const H = i ? 'h3' : 'h1', s = Math.round(e.score);
