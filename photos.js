@@ -54,6 +54,18 @@ const PHOTOS = {
     {"f": "kefalonia-2", "w": 1200, "name": "Antisamos beach", "alt": "Deep blue bay with sailboats under a green hill", "by": "Sztudva Gyöngyi", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Antisamos_-_panoramio_(1).jpg"},
     {"f": "kefalonia-3", "w": 1200, "name": "Myrtos viewpoint", "alt": "Turquoise bay seen from the cliff road", "by": "Matt Sims", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Myrtos_Beach,_Kefalonia.jpg"},
   ],
+  "agadir": [
+    {"f": "agadir-0", "w": 1200, "name": "Agadir beach", "alt": "Wide golden beach with a hill at the end of the bay", "by": "Abderrahman Ait Ali", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Agadir_beach.jpeg"},
+    {"f": "agadir-1", "w": 1197, "name": "Crocoparc", "alt": "Young crocodiles resting on red sand", "by": "Veronik80000", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Crocoparc-Agadir-crocodiles-min.JPG"},
+    {"f": "agadir-2", "w": 1200, "name": "Taghazout", "alt": "Blue fishing boats on a village beach", "by": "Heather Cowper from Bristol, UK", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Fishing_Boats_in_Taghazout_(8628238001).jpg"},
+    {"f": "agadir-3", "w": 1200, "name": "Agadir Oufella", "alt": "The whole bay seen from the old hilltop fort", "by": "Abdeaitali", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Beach_of_Agadir_from_Kasbah_of_Agadir_Oufella.jpg"},
+  ],
+  "hammamet": [
+    {"f": "hammamet-0", "w": 1200, "name": "Hammamet beach", "alt": "Colourful fishing boats by a turquoise bay", "by": "Habib M'henni", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Plage_de_Hammamet,_septembre_2013.jpg"},
+    {"f": "hammamet-1", "w": 1200, "name": "Friguia Park", "alt": "Yellow towers with painted animals at the zoo gate", "by": "Wakowlk", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%BE%D0%BE%D0%BF%D0%B0%D1%80%D0%BA_Friguia.JPG"},
+    {"f": "hammamet-2", "w": 1200, "name": "Hammamet kasbah", "alt": "Fort walls and white houses beside the sea", "by": "Marc Ryckaert (MJJR)", "lic": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:Hammamet_Kasba_R03.jpg"},
+    {"f": "hammamet-3", "w": 1200, "name": "Sidi Bou Said", "alt": "Blue terraces high above the sea", "by": "سليم ابراهمي", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Sidi_Bousaid_2023.jpg"},
+  ],
   "split": [
     {"f": "split-0", "w": 897, "name": "Valladolid", "alt": "Old convent in Valladolid under a blue sky", "by": "Michael McCullough", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Monastery_of_San_Bernardino_de_Siena,_Valladolid,_Mexico.jpg"},
     {"f": "split-1", "w": 1200, "name": "Cenote Zací", "alt": "Swimmers in a deep round pool with hanging plants", "by": "Álvaro de la Paz Franco", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Cenote_Zaci_11.jpg"},
