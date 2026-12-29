@@ -78,6 +78,42 @@ const PHOTOS = {
     {"f": "provence-2", "w": 1200, "name": "Cassis", "alt": "Busy small beach on a calm blue bay", "by": "Chabe01", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Anse_Grande_Mer_Cassis_6.jpg"},
     {"f": "provence-3", "w": 1200, "name": "Île Verte", "alt": "Small green island just off the coast", "by": "Thérèse Gaigé", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Le_parc_du_Mugel_(La_Ciotat,_13)_-_21.jpg"},
   ],
+  "cabo": [
+    {"f": "cabo-0", "w": 1200, "name": "Los Cabos", "alt": "Sandy cove with calm green water below palm trees", "by": "Steve Jurvetson", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:A_Swimable_Beach_in_Cabo.jpg"},
+    {"f": "cabo-1", "w": 1200, "name": "The Arch", "alt": "Tall rocks and a small beach seen from a boat", "by": "Adamina", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Beach_(49903824771).jpg"},
+    {"f": "cabo-2", "w": 1200, "name": "Santa María beach", "alt": "Round bay with deep blue water", "by": "Fulvio Spada from Torino, Italy", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Playa_Santa_Maria,_Baja_California_(432544031).jpg"},
+    {"f": "cabo-3", "w": 1200, "name": "San José plaza", "alt": "White church and bandstand on a quiet square", "by": "Danielllerandi", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:PlazaPrincipalCabos.JPG"},
+  ],
+  "cyprus": [
+    {"f": "cyprus-0", "w": 1200, "name": "Fig Tree Bay", "alt": "Small pier over clear turquoise water", "by": "dronepicr", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Fig_Tree_Bay_(43006958294).jpg"},
+    {"f": "cyprus-1", "w": 1200, "name": "WaterWorld", "alt": "Splash area built like a small Greek temple", "by": "Максим Улитин", "lic": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:Ayia_Napa,_Cyprus_-_panoramio_(79).jpg"},
+    {"f": "cyprus-2", "w": 1200, "name": "Cape Greco", "alt": "White cliff above deep blue sea", "by": "Максим Улитин", "lic": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:E4_European_Long_Distance_Path,_Protaras,_Cyprus_-_panoramio_(1).jpg"},
+    {"f": "cyprus-3", "w": 1200, "name": "Fig Tree Bay boats", "alt": "Beach with small boats and umbrellas", "by": "dronepicr", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Fig_Tree_Beach_water_sports_Cyprus_(43675231982).jpg"},
+  ],
+  "orlando": [
+    {"f": "orlando-0", "w": 1164, "name": "Kennedy Space Center", "alt": "Giant rocket lying on its side", "by": "Paulo Guereta from São Paulo", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Cabo_Canaveral_-_USA_(37511519666).jpg"},
+    {"f": "orlando-1", "w": 1194, "name": "Kennedy Space Center", "alt": "Space shuttle building with an orange rocket behind", "by": "Paulo Guereta from São Paulo", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Cabo_Canaveral_-_USA_(37511516556).jpg"},
+    {"f": "orlando-2", "w": 1200, "name": "Boggy Creek airboats", "alt": "Airboat on the water in front of palm trees", "by": "traveljunction", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Boggy_Creek_Airboat_in_Kissimmee,_Florida,_USA_(15447622529).jpg"},
+    {"f": "orlando-3", "w": 1200, "name": "Shingle Creek park", "alt": "Old wooden cabin under mossy trees", "by": "Fredlyfish4", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Cabin_in_Shingle_Creek_Regional_Park.JPG"},
+  ],
+  "azores": [
+    {"f": "azores-0", "w": 1200, "name": "Sete Cidades", "alt": "Green crater with a lake inside", "by": "Luis Ascenso from Lisbon, Portugal", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:-2_-_Sete_Cidades_lagoon_-_S.Miguel_island_-_Azores_(27996542969).jpg"},
+    {"f": "azores-1", "w": 1023, "name": "Furnas", "alt": "Steam rising from hot volcanic pools", "by": "David Stanley from Nanaimo, Canada", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Boiling_Sulfur_Pools_(14732644380).jpg"},
+    {"f": "azores-2", "w": 1080, "name": "Terra Nostra garden", "alt": "Hedges cut into animal shapes", "by": "bDom - artiste - www.bdom.info from Enghien, Belgique", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:2023_-_S%C3%A3o_Miguel_-_A%C3%A7ores_(53678697077).jpg"},
+    {"f": "azores-3", "w": 1200, "name": "Crater lakes", "alt": "View over the green island", "by": "Abspires40 from Cape Town, South Africa", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Azores_-_Sao_Miguel_Island_(7684650710).jpg"},
+  ],
+  "garda": [
+    {"f": "garda-0", "w": 1200, "name": "Peschiera del Garda", "alt": "Boats in the old harbour", "by": "W2k2", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Peschiera_del_Garda_IMG20220630155336.jpg"},
+    {"f": "garda-1", "w": 1080, "name": "Gardaland", "alt": "Colourful entrance of the theme park", "by": "HeavenMI", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Castelnuovo_del_Garda_-_Gardaland_-_202109120805.jpg"},
+    {"f": "garda-2", "w": 1200, "name": "Sirmione", "alt": "Narrow old town with water on both sides", "by": "Nemo bis", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:2015-05-22_Sirmione_20.jpg"},
+    {"f": "garda-3", "w": 1080, "name": "Sirmione waterfront", "alt": "Colourful houses by the water, with swans", "by": "trolvag", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:25019_Sirmione,_Province_of_Brescia,_Italy_-_panoramio_(6).jpg"},
+  ],
+  "slovenia": [
+    {"f": "slovenia-0", "w": 1200, "name": "Terme Čatež", "alt": "Canoes at the lake village of Terme Čatež", "by": "Sietze Kraak", "lic": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:Terme_Catez_indianendorp_-_panoramio.jpg"},
+    {"f": "slovenia-1", "w": 1200, "name": "Postojna Cave", "alt": "Little yellow train that goes into the cave", "by": "Simon Legner (User:simon04)", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Postojna_Cave_train_(IMG_20220129_112247).jpg"},
+    {"f": "slovenia-2", "w": 1200, "name": "Ljubljana", "alt": "Green dragon on the Dragon Bridge", "by": "Thomas Ledl", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Dragons_Bridge,_Ljubljana_1.jpg"},
+    {"f": "slovenia-3", "w": 1200, "name": "Mokrice Castle", "alt": "Castle near Terme Čatež", "by": "Janezdrilc", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Mokrice_Castle_37.jpg"},
+  ],
   "split": [
     {"f": "split-0", "w": 897, "name": "Valladolid", "alt": "Old convent in Valladolid under a blue sky", "by": "Michael McCullough", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Monastery_of_San_Bernardino_de_Siena,_Valladolid,_Mexico.jpg"},
     {"f": "split-1", "w": 1200, "name": "Cenote Zací", "alt": "Swimmers in a deep round pool with hanging plants", "by": "Álvaro de la Paz Franco", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Cenote_Zaci_11.jpg"},
