@@ -372,7 +372,7 @@ const TRIPS = [
     june: { temp: 27, rain: 2, sea: 22 },
   },
   {
-    id: 'agadir', name: 'Agadir', country: 'Morocco', style: 'Apartment with pool near the beach', art: 'agadir', town: 'Agadir',
+    id: 'agadir', guide: 'https://keduo.github.io/june-trip/morocco.html', name: 'Agadir', country: 'Morocco', style: 'Apartment with pool near the beach', art: 'agadir', town: 'Agadir',
     code: 'AGA', tz: 5, late: 1, when: 'The nonstop leaves on the 21st and lands at 5 am.',
     best: 'Nonstop flight, cheap food and almost no rain',
     catch: 'The sea is cool, about 20°C',
@@ -384,6 +384,10 @@ const TRIPS = [
     ],
     stays: [
       { id: 'argane', air: '1434173712553405756', n: 'Argane apartment, 2 bedrooms, shared pool', note: 'Free cancellation until 20 June. The beach is 900 m away.', p: 1278, score: 4.93, r: {} },
+      { id: 'ibero-argane', air: '1434173712553405756', q: 'Iberostar Waves Founty Beach', nights: 7, n: 'Iberostar Founty Beach + Argane apartment', note: 'Free cancellation, the resort until 16 June. The resort is on the beach, its guests give 8.3.', p: 4058, score: 4.93, r: { kids: 9, beach: 8 },
+        style: '7 nights resort, 7 nights Airbnb', best: 'Kids’ club and meals first, then the town', c: { food: [550, 'Included at the resort, then local places'], local: [300, 'Taxis, airport transfers'] }, why: { kids: 'Kids’ club for a week, then Crocoparc and slides', beach: 'On the sand for 7 nights, cool water' }, days: ['Overnight flight, nonstop', 'Land at 5 am, nap, pool', 'First beach day', 'Crocoparc', 'Camel ride by the sea', 'Cable car to the old fort', 'Pool and beach', 'Easy day by the sea', 'Move to the Airbnb, playground dinner', 'Danialand water park', 'Souk El Had market and Medina Polizzi', 'Taghazout beach and pizza', 'Paradise Valley with a driver', 'Play park, dinner at the marina', 'Last swim, pack, fly home at dawn on the 6th'] },
+      { id: 'palais-argane', air: '1434173712553405756', q: 'Pickalbatros Palais des Roses', nights: 7, n: 'Palais des Roses + Argane apartment', note: 'Free cancellation, the resort until 18 June. Water slides for kids, its guests give 8.9.', p: 5606, score: 4.93, r: { kids: 10, beach: 8, pool: 9 },
+        style: '7 nights resort, 7 nights Airbnb', best: 'Kids’ club and meals first, then the town', c: { food: [550, 'Included at the resort, then local places'], local: [300, 'Taxis, airport transfers'] }, why: { kids: 'Kids’ water park and club for a week', pool: 'Kids’ slides, then a shared pool' }, days: ['Overnight flight, nonstop', 'Land at 5 am, nap, pool', 'First beach day', 'Crocoparc', 'Camel ride by the sea', 'Cable car to the old fort', 'Pool and beach', 'Easy day by the sea', 'Move to the Airbnb, playground dinner', 'Danialand water park', 'Souk El Had market and Medina Polizzi', 'Taghazout beach and pizza', 'Paradise Valley with a driver', 'Play park, dinner at the marina', 'Last swim, pack, fly home at dawn on the 6th'] },
       { id: 'bijou', air: '1487546103149588945', n: 'Le Bijou, 2 bedrooms, terrace, 2 shared pools', note: 'Free cancellation until 20 June. The beach is a 15-minute walk.', p: 2352, score: 4.98, r: { pool: 8 }, why: { pool: 'Two shared pools' } },
       { id: 'lbait', q: 'B-LBAIT Agadir Morning light for Family', n: 'B-LBAIT, 2 bedrooms, 2 bathrooms, shared pool', note: 'Free cancellation until 6 June. The beach is 1.7 km away.', p: 2125, score: 9.4, r: { beach: 6 }, why: { beach: 'Short taxi ride to the beach' } },
       { id: 'founty', q: 'residence agadir bay founty', n: 'Agadir Bay Founty, 2 bedrooms, shared pool', note: 'Free cancellation. In the beach district. Booked from the 21st, so it is ready at 5 am.', p: 2243, score: 9.2, late: 0, r: {} },

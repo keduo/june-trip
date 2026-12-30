@@ -220,6 +220,7 @@ function doTab(t, e) {
   if (t.own) return '<p style="padding-top:16px">This is your own trip. Fill in its costs and ratings, and it joins the ranking.</p>';
   return `${t.june.temp ? `<div class="three"${t.june.sea ? '' : ' style="grid-template-columns:1fr 1fr"'}><div><b>${t.june.temp}°</b><span>daytime high</span></div><div><b>${t.june.rain} of 15</b><span>days with rain</span></div>${t.june.sea ? `<div><b>${t.june.sea}°</b><span>sea</span></div>` : ''}</div>` : ''}
     ${t.visits.length ? spots(t, 'See', t.visits, photos(t)) : ''}${t.eat ? spots(t, 'Eat', t.eat) : ''}
+    ${t.guide ? `<div class="go">${out(t.guide, 'Full visual plan')}</div>` : ''}
     ${t.days ? `<details class="days"${daysOpen ? ' open' : ''}><summary>Day by day</summary><ol>${(e.s.days || t.days).map(d => `<li>${esc(d)}</li>`).join('')}</ol></details>` : ''}
     <div class="go">${e.s.pack ? out(packUrl(e.f), 'Check this package') : `<a href="${esc(flightsUrl(t, e.f))}" target="_blank" rel="noopener">Check flights</a>`}${e.s.pack ? '' : !e.s.air ? out(booking(t, e), 'Check this stay') : (parts(t, e.s) ? out(booking(t, e), 'Check the resort') : '') + out(airbnb(t, e), 'Check the Airbnb')}</div>
     ${t.src?.length ? `<p class="src"><b>Claude looked at</b> ${t.src.map(x => `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)}</a>`).join(', ')}</p>` : ''}`;
