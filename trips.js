@@ -379,6 +379,7 @@ const TRIPS = [
     flights: [
       { id: 'ts-aga', n: 'Air Transat, nonstop, checked bags included', p: 1324, h: 7.1, s: 0, d: ['2027-06-21', '2027-07-06'], ts: 1 },
       { id: 'ts-aga-3', n: 'Air Transat, nonstop, 3 days shorter', p: 1384, h: 7.1, s: 0, d: ['2027-06-21', '2027-07-03'], ts: 1 },
+      { id: 'ts-ibero', n: 'Air Transat, nonstop, checked bags included', p: 0, pack: 1, h: 7.1, s: 0, d: ['2027-06-21', '2027-07-06'] },
       { id: 'at-aga', n: 'Royal Air Maroc, night flight, 1 stop', p: 1443, h: 9.4, s: 1, d: ['2027-06-21', '2027-07-05'] },
       { id: 'at-aga-day', n: 'Royal Air Maroc, day flight, 1 long stop', p: 1443, h: 15.5, s: 1, d: ['2027-06-21', '2027-07-05'] },
     ],
@@ -388,6 +389,8 @@ const TRIPS = [
         style: '7 nights resort, 7 nights Airbnb', best: 'Kids’ club and meals first, then the town', c: { food: [550, 'Included at the resort, then local places'], local: [300, 'Taxis, airport transfers'] }, why: { kids: 'Kids’ club for a week, then Crocoparc and slides', beach: 'On the sand for 7 nights, cool water' }, days: ['Overnight flight, nonstop', 'Land at 5 am, nap, pool', 'First beach day', 'Crocoparc', 'Camel ride by the sea', 'Cable car to the old fort', 'Pool and beach', 'Easy day by the sea', 'Move to the Airbnb, playground dinner', 'Danialand water park', 'Souk El Had market and Medina Polizzi', 'Taghazout beach and pizza', 'Paradise Valley with a driver', 'Play park, dinner at the marina', 'Last swim, pack, fly home at dawn on the 6th'] },
       { id: 'palais-argane', air: '1434173712553405756', q: 'Pickalbatros Palais des Roses', nights: 7, n: 'Palais des Roses + Argane apartment', note: 'Free cancellation, the resort until 18 June. Water slides for kids, its guests give 8.9.', p: 5606, score: 4.93, r: { kids: 10, beach: 8, pool: 9 },
         style: '7 nights resort, 7 nights Airbnb', best: 'Kids’ club and meals first, then the town', c: { food: [550, 'Included at the resort, then local places'], local: [300, 'Taxis, airport transfers'] }, why: { kids: 'Kids’ water park and club for a week', pool: 'Kids’ slides, then a shared pool' }, days: ['Overnight flight, nonstop', 'Land at 5 am, nap, pool', 'First beach day', 'Crocoparc', 'Camel ride by the sea', 'Cable car to the old fort', 'Pool and beach', 'Easy day by the sea', 'Move to the Airbnb, playground dinner', 'Danialand water park', 'Souk El Had market and Medina Polizzi', 'Taghazout beach and pizza', 'Paradise Valley with a driver', 'Play park, dinner at the marina', 'Last swim, pack, fly home at dawn on the 6th'] },
+      { id: 'ibero-pack', pack: 1, d: ['2027-06-21', '2027-07-06'], url: 'https://www.transat.com/en-CA/hotels/iberostar-waves-founty-beach?search=package&origin=YUL&date=2027-06-21&duration=13-15&childrenAges=5,5', n: 'Iberostar Founty Beach, 14 nights with flights', note: 'Flights, meals and airport transfers included. Sale until 3 January. Not refundable. Its guests give 8.3 out of 10.', p: 11316, r: { kids: 9, beach: 8, food: 7 },
+        style: '14 nights all-inclusive, with flights', best: 'One price for flights, resort and meals', catch: 'Same buffet for two weeks, and a cool sea', c: { food: [100, 'Included at the resort, plus a few meals out'], local: [290, 'Taxis for outings, hotel tax paid there'] }, why: { food: 'All included, but the same buffet for two weeks', kids: 'Kids’ club for two weeks, then Crocoparc and slides', beach: 'On the sand, cool water' }, days: ['Overnight flight, nonstop', 'Land at 5 am, nap, pool', 'First beach day', 'Crocoparc', 'Camel ride by the sea', 'Cable car to the old fort', 'Pool and beach', 'Easy day by the sea', 'Playground dinner in town', 'Danialand water park', 'Souk El Had market and Medina Polizzi', 'Taghazout beach and pizza', 'Paradise Valley with a driver', 'Play park, dinner at the marina', 'Last swim, pack, fly home at dawn on the 6th'] },
       { id: 'bijou', air: '1487546103149588945', n: 'Le Bijou, 2 bedrooms, terrace, 2 shared pools', note: 'Free cancellation until 20 June. The beach is a 15-minute walk.', p: 2352, score: 4.98, r: { pool: 8 }, why: { pool: 'Two shared pools' } },
       { id: 'lbait', q: 'B-LBAIT Agadir Morning light for Family', n: 'B-LBAIT, 2 bedrooms, 2 bathrooms, shared pool', note: 'Free cancellation until 6 June. The beach is 1.7 km away.', p: 2125, score: 9.4, r: { beach: 6 }, why: { beach: 'Short taxi ride to the beach' } },
       { id: 'founty', q: 'residence agadir bay founty', n: 'Agadir Bay Founty, 2 bedrooms, shared pool', note: 'Free cancellation. In the beach district. Booked from the 21st, so it is ready at 5 am.', p: 2243, score: 9.2, late: 0, r: {} },
@@ -679,7 +682,7 @@ function travelScore(h, stops, tz) {
 }
 
 // Flights that match the dates of the stay, when the stay has its own dates
-const flightsFor = (t, s) => s.d ? t.flights.filter(f => String(f.d) === String(s.d)) : t.flights;
+const flightsFor = (t, s) => t.flights.filter(f => !f.pack === !s.pack && (!s.d || String(f.d) === String(s.d)));
 
 // o = what the family changed on this trip: {f, s, cost:{}, rate:{}}
 function evaluate(t, o, crits, budget) {
