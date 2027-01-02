@@ -72,6 +72,12 @@ const PHOTOS = {
     {"f": "prague-2", "w": 1200, "name": "Petřín hill", "alt": "Little castle that holds the mirror maze", "by": "MedaBleda, Prague City Tourism", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Bludi%C5%A1t%C4%9B.jpg"},
     {"f": "prague-3", "w": 966, "name": "Old Town Square", "alt": "Colourful old houses around a big square", "by": "Jakub Hałun", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:20190816_Rynek_Staromiejski_w_Pradze_1143_5231.jpg"},
   ],
+  "hawaii": [
+    {"f": "hawaii-0", "w": 1143, "name": "Waikiki Beach", "alt": "Waikiki Beach with Diamond Head behind it", "by": "Frank Schulenburg", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Waikiki_Beach_(2024)-L1004709.jpg"},
+    {"f": "hawaii-1", "w": 948, "name": "Hanauma Bay", "alt": "Clear water and reef at Hanauma Bay", "by": "Raita Futo", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Hanauma_Bay_(53312899171).jpg"},
+    {"f": "hawaii-2", "w": 948, "name": "Diamond Head", "alt": "Diamond Head seen from the water at Waikiki", "by": "Ossewa", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Diamond_Head_from_Waikiki_Beach_01.jpg"},
+    {"f": "hawaii-3", "w": 948, "name": "Kualoa Ranch", "alt": "Giant prop bones on the grass at Kualoa Ranch", "by": "Steven Pavlov", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:2023-04-22,_Kualoa_Ranch,_Kaneohe,_Hawaii,_151138.jpg"},
+  ],
   "provence": [
     {"f": "provence-0", "w": 1023, "name": "La Ciotat old port", "alt": "Wooden fishing boat in front of colourful houses", "by": "Kartiste", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:La_Ciotat_(13).jpg"},
     {"f": "provence-1", "w": 1200, "name": "The Calanques", "alt": "Kayak on turquoise water between pine-covered cliffs", "by": "Michal Osmenda from Brussels, Belgium", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Calanque_near_Cassis,_Provence,_France_(6052994386).jpg"},

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hawaii day by day</title>
+<meta name="claude:search" content="A family trip plan for Waikiki, Hawaii, from 19 June to 6 July 2027. Lists all 18 days with what to do and what each day costs, the total, two apartments to choose from, and how many Amex points the flights need. Photos, light colours, short text.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#08222a);--ink:light-dark(#0b2b36,#e9f5f4);--soft:light-dark(#4a6570,#a3c0c5);--line:light-dark(#cfdfe3,#24505c);--tint:light-dark(#eaf6f6,#0f333d);--band:light-dark(#00566b,#04404f);--fill:light-dark(#0f8b9d,#3fc1cf);--hot:light-dark(#c9341a,#ff8a70);--coral:#ff5a3c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Gabarito,Figtree,system-ui,sans-serif;line-height:1.08;margin:0;font-weight:700;text-wrap:balance}
+p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+section{padding-block:clamp(36px,5vw,60px)}h2{font-size:clamp(28px,4vw,38px);margin-bottom:16px}
+.soft{color:var(--soft)}.small{font-size:14px}
+.hero{height:clamp(220px,40vw,420px)}
+.top{background:var(--band);color:#fff}.top .wrap{padding-block:22px 28px}
+.top h1{font-size:clamp(36px,7vw,56px)}.top p{margin-top:8px;color:#cfeaec}
+.top .back{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{min-height:48px;padding:6px 16px;border-radius:14px;border:1.5px solid var(--line);background:none;font-weight:600;text-align:left;line-height:1.25}
+.pick small{display:block;font-weight:500;color:var(--soft)}
+.pick [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.pick [aria-pressed=true] small{color:inherit}
+.money{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px 48px;margin-top:24px;align-items:start}
+.num{font-size:clamp(46px,9vw,68px);font-weight:800}.over{color:var(--hot);font-weight:600}
+.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding-block:7px}
+.bars i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--fill)}b{font-variant-numeric:tabular-nums}
+.link{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.pts{background:var(--tint)}.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px 48px}
+.ways h3{font-size:22px}.ways .big{font:800 34px/1.1 Gabarito,Figtree,sans-serif;margin-block:6px}
+.week{margin-top:36px}.week:first-of-type{margin-top:0}
+.week .pic{height:clamp(150px,24vw,250px);border-radius:18px;overflow:hidden}
+.week h3{font-size:24px;margin-top:16px;display:flex;justify-content:space-between;gap:12px}
+.day{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:2px 16px;padding-block:14px;border-top:1px solid var(--line)}
+.week ol{margin-top:12px}.day .d{color:var(--soft);font-weight:600}
+.day h4{margin:0;font:700 18px/1.25 Gabarito,Figtree,sans-serif}.day .t{font:700 20px/1.2 Gabarito,Figtree,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.day .s{font-size:14px;color:var(--soft);margin-top:4px}.day .s a{color:var(--ink);display:inline-block;padding-block:4px}
+.know li{padding-block:12px;border-top:1px solid var(--line)}
+footer{padding-block:24px 48px;border-top:1px solid var(--line)}
+@media(max-width:700px){.money{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:minmax(0,1fr) auto}.day .d{grid-column:1;font-size:14px}.day .m{grid-column:1/-1;grid-row:2}.day .t{grid-row:1;grid-column:2}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="hero"><img src="photos/hawaii-hero.jpg" alt="Waikiki Beach with Diamond Head behind it"></div>
+  <div class="wrap"><h1>Hawaii, day by day</h1><p>19 June to 6 July 2027, 17 nights in Waikiki. Flights paid with Amex points.</p><a class="back" href="https://keduo.github.io/june-trip/">All trips</a></div>
+</header>
+<main>
+<section class="wrap">
+  <h2>What you pay in cash</h2>
+  <div class="pick" id="homes" role="group" aria-label="Which apartment"></div>
+  <div class="money"><div aria-live="polite"><div class="num" id="total"></div><p id="versus" class="over"></p><p class="soft" id="about" style="margin-top:10px"></p><a class="link" id="see" target="_blank" rel="noopener">See the apartment</a></div><ul class="bars" id="bars"></ul></div>
+</section>
+<section class="pts"><div class="wrap"><h2>The flights, in points</h2><div class="ways">
+  <div><h3>Simple way</h3><p class="big">About 325,000 points</p><p>Buy the flights, about $3,250 for four, with your Amex, then erase the cost with points. 1,000 points take off $10. No cash left to pay.</p></div>
+  <div><h3>Fewer points</h3><p class="big">200,000 points</p><p>Plus roughly $1,150 in taxes, not in the total above. This is Amex Fixed Points Travel. It closes on 6 January 2027 for most cards. Platinum keeps it by phone.</p></div>
+</div>
+<p style="margin-top:20px">Out on Saturday 19 June: 8:05 am to 8:50 pm, 2 stops. Home on Tuesday 6 July: 10:05 pm, 1 stop, landing Wednesday at 4:54 pm.</p>
+<a class="link" id="fly" target="_blank" rel="noopener">See the flights</a></div></section>
+<section class="wrap"><h2>Your 18 days</h2><div id="weeks"></div><p class="soft" style="margin-top:20px">Plus $750 for the whole trip: bags, insurance, phone data, beach gear and laundry.</p></section>
+<section class="wrap" style="padding-top:0"><h2>Good to know</h2><ul class="know">
+  <li><b>Hanauma Bay sells out.</b> Tickets open at 7 am Hawaii time, two days before.</li>
+  <li><b>Diamond Head needs a booking.</b> Go early, it gets hot.</li>
+  <li><b>Kids turning 6?</b> The bus is free only up to age 5.</li>
+  <li><b>Bring two boosters</b> for the rental car and taxis.</li>
+  <li><b>Rainy day?</b> Bishop Museum has dinosaurs and a planetarium, about $150 for four.</li>
+</ul></section>
+</main>
+<footer class="wrap small soft"><p>Canadian dollars, for 2 adults and 2 children. Flights, apartments and most tickets seen on 1 January 2027, at US$1 = $1.44. Food, taxis, the rental car and extras are estimates. Check hours and prices before you go.</p><p id="credits" style="margin-top:8px"></p></footer>
+<script>
+{
+const $=i=>document.getElementById(i),fmt=n=>'$'+Math.round(n).toLocaleString('en-CA');
+const a=(u,t)=>`<a href="${u.replace(/&/g,'&amp;')}" target="_blank" rel="noopener">${t}</a>`;
+const Q='?check_in=2027-06-19&check_out=2027-07-06&adults=2&children=2';
+const H=[
+ {n:'Kids’ own beds',s:'Pacific Monarch, 4.83',c:4917,id:'1697764762053927185',t:'The kids get the bedroom with 2 single beds, you get the sofa bed. Rooftop pool and hot tub, beach 5 minutes away. Only 6 reviews. Free cancellation before 5 June.'},
+ {n:'A bit cheaper',s:'Canal view, 4.79',c:4664,id:'50735175',t:'2 queen beds in the bedroom and a sofa bed. Heated rooftop pool, beach 10 minutes away, 147 reviews. Free cancellation before 14 June.'}];
+const EXTRA=750; // bags, insurance, phone data, beach gear, laundry
+// date, title, text, food, [activity, cost, link], [transport, cost]
+const D=[
+ ['Sat 19 June','Fly to Honolulu','Land at 8:50 pm, straight to bed.',120,0,['Taxi',80]],
+ ['Sun 20 June','First swim','Kūhiō Beach has a sea wall, so the water is calm. Groceries after.',200],
+ ['Mon 21 June','Beach and pool','Everyone is still on Montréal time. Go slow.',200],
+ ['Tue 22 June','Honolulu Zoo','Walk there in the morning. Free hula show on the beach most Tuesday evenings.',240,['Zoo',98,'https://www.honoluluzoo.org/visit/buy-tickets/']],
+ ['Wed 23 June','Diamond Head','The kids will still wake up early, so hike then. About 2 hours in all.',220,['Diamond Head',29,'https://dlnr.hawaii.gov/dsp/parks/oahu/diamond-head-state-monument/'],['Bus',17]],
+ ['Thu 24 June','Snorkel at Hanauma Bay','Fish right by the shore. Kids get in free.',210,['Hanauma Bay',74,'https://www.honolulu.gov/dpr/hanauma-bay-nature-preserve/'],['Bus',17]],
+ ['Fri 25 June','Beach, then fireworks','Free show on the sand by the Hilton, every Friday around 8 pm.',250,['Fireworks',0,'https://www.hiltonhawaiianvillage.com/friday-night-fireworks/']],
+ ['Sat 26 June','Farmers’ market breakfast','Fruit, fresh juice and hot plates, 7:30 to 11 am.',240,['Market',0,'https://www.hfbf.org/farmers-markets/kcc'],['Bus',17]],
+ ['Sun 27 June','Nothing planned','Pool, naps, shave ice.',200],
+ ['Mon 28 June','Waikīkī Aquarium','Small and easy, an hour or so. Then the beach next door.',210,['Aquarium',49,'https://www.waikikiaquarium.org/visit/admission-information/']],
+ ['Tue 29 June','Children’s Discovery Center','A big indoor play museum. Open 9 am to 1 pm.',230,['Center',87,'https://www.discoverycenterhawaii.org/visit'],['Bus',17]],
+ ['Wed 30 June','North Shore','Pineapple train, sea turtles and shave ice in Haleʻiwa.',250,['Dole train',80,'https://www.doleplantation.com/pineapple-express-train-tour/'],['Car',200]],
+ ['Thu 1 July','Dinosaur valley','Ride through the Jurassic Park valley, then Kailua Beach.',250,['Kualoa Ranch',302,'https://www.kualoa.com/'],['Car',200]],
+ ['Fri 2 July','Ko Olina lagoons','Four calm lagoons, perfect for kids. Give the car back after.',220,0,['Car',200]],
+ ['Sat 3 July','Hilton lagoon','Flat, shallow water, made for small swimmers.',200],
+ ['Sun 4 July','Fourth of July','Waikiki had fireworks at 8:30 pm in 2026. The 2027 show is not confirmed yet.',250],
+ ['Mon 5 July','A really good dinner','By the sea, at sunset.',320],
+ ['Tue 6 July','One more swim, then home','Leave the bags, swim, fly at 10:05 pm.',180,0,['Taxi',80]]];
+const W=[['First week',0,7,'hawaii-1','Clear water and reef at Hanauma Bay'],['Second week',7,14,'hawaii-3','Giant prop bones on the grass at Kualoa Ranch'],['Last days',14,18,'hawaii-4','Palm trees at sunset on Oahu']];
+const C=[['Waikiki','Frank Schulenburg','CC BY-SA 4.0','Waikiki_Beach_(2024)-L1004709.jpg'],['Hanauma Bay','Raita Futo','CC BY 2.0','Hanauma_Bay_(53312899171).jpg'],['Kualoa Ranch','Steven Pavlov','CC BY-SA 4.0','2023-04-22,_Kualoa_Ranch,_Kaneohe,_Hawaii,_151138.jpg'],['Sunset','Farragutful','CC BY-SA 4.0','2025_Ko_Olina_Sunset_05.jpg']];
+let k=0;
+// 17 nights: the last day has no night to pay, and cents are spread so the days add up to the real price
+const night=i=>i>16?0:Math.floor(H[k].c/17)+(i<H[k].c%17?1:0);
+const cost=(d,i)=>night(i)+d[3]+(d[4]?d[4][1]:0)+(d[5]?d[5][1]:0);
+function draw(){
+  const h=H[k],sum=f=>D.reduce((s,d)=>s+f(d),0),L=[['Apartment, 17 nights',h.c],['Food',sum(d=>d[3])],['Taxis, buses and 3 days of car',sum(d=>d[5]?d[5][1]:0)],['Bags, insurance, phone, beach gear',EXTRA],['Activities',sum(d=>d[4]?d[4][1]:0)]],t=L.reduce((s,x)=>s+x[1],0),m=Math.max(...L.map(x=>x[1]));
+  $('homes').innerHTML=H.map((x,i)=>`<button id="home-${i}" data-k="${i}" aria-pressed="${i===k}">${x.n}<small>${x.s}</small></button>`).join('');
+  $('total').textContent=fmt(t);$('versus').textContent=fmt(t-9000)+' over your $9,000';$('about').textContent=h.t;$('see').href='https://www.airbnb.ca/rooms/'+h.id+Q;
+  $('bars').innerHTML=L.map(([n,c])=>`<li><span>${n}</span><b>${fmt(c)}</b><i style="width:${c/m*100}%"></i></li>`).join('');
+  $('weeks').innerHTML=W.map(([n,s,e,f,alt])=>{const ds=D.slice(s,e);return `<div class="week"><div class="pic"><img src="photos/${f}.jpg" alt="${alt}" loading="lazy"></div><h3><span>${n}</span><span>${fmt(ds.reduce((q,d,i)=>q+cost(d,s+i),0))}</span></h3><ol>${ds.map((d,i)=>{const x=d[4],r=d[5],p=[];if(night(s+i))p.push('Home '+fmt(night(s+i)));p.push('Food '+fmt(d[3]));if(x)p.push(a(x[2],x[0])+' '+(x[1]?fmt(x[1]):'free'));if(r)p.push(r[0]+' '+fmt(r[1]));return `<li class="day"><span class="d">${d[0]}</span><div class="m"><h4>${d[1]}</h4><p>${d[2]}</p><p class="s">${p.join(', ')}</p></div><span class="t">${fmt(cost(d,s+i))}</span></li>`}).join('')}</ol></div>`}).join('');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;k=+b.dataset.k;const id=b.id;draw();$(id).focus({preventScroll:true})});
+$('fly').href='https://www.google.com/travel/flights?q='+encodeURIComponent('Flights to HNL from YUL on 2027-06-19 through 2027-07-06 for 2 adults 2 children')+'&curr=CAD&hl=en&gl=ca';
+$('credits').innerHTML='Photos, resized: '+C.map(([n,b,l,f])=>a('https://commons.wikimedia.org/wiki/File:'+f,n)+` by ${b}, ${l}`).join('. ')+'.';
+draw();
+}
+</script>
+</body>
+</html>

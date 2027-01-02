@@ -5,6 +5,7 @@
 // late = days between take-off and check-in. bag = extra bag fees of a low-cost airline. to = airport, when it is not the trip's usual one.
 // On a stay: air = Airbnb room number (guest score out of 5), none = Booking.com (out of 10). In a two-part stay the Airbnb is the second part. why = reasons that differ from the trip's.
 // The first stay is where a trip starts: the best score, unless another costs far more. style, best and catch on a stay replace the trip's.
+// found = when its prices were checked, if later than the others. Hawaii is the only 18-day trip, and its flights start as paid with points (0 in cash).
 // nights = nights at the first place, q and town = what to search on Booking.com, c = costs and days = plan that differ from the trip's.
 
 const PEOPLE = 4;
@@ -646,6 +647,27 @@ const TRIPS = [
     eat: [['Oh Andros, Arawak Cay', 'Big plates of fried fish to share'], ['Pizza Lab, Baha Mar', 'Pizza and kids’ drinks'], ['Anthony’s Grill, Paradise Island', 'Casual, open all day']],
     days: ['Afternoon flight, nonstop', 'Groceries, first beach', 'Beach day', 'Ardastra flamingos and parrots', 'Slow day, ice cream', 'Fort Fincastle and Queen’s Staircase', 'Cable Beach, pizza', 'Baha Bay water park', 'Rest, easy beach afternoon', 'Paradise Island beach', 'Pirate museum, lunch at the Fish Fry', 'Beach day', 'Slow day, dinner by the sea', 'Last beach day, pack', 'Swim, then evening flight home'],
     june: { temp: 30, rain: 7, sea: 30 },
+  },
+  {
+    id: 'hawaii', guide: 'https://keduo.github.io/june-trip/hawaii.html', found: '1 January', name: 'Hawaii', country: 'Oahu', style: 'Apartment near Waikiki Beach, 18 days', art: 'hawaii', town: 'Waikiki',
+    code: 'HNL', tz: 6, late: 0, when: 'About 325,000 points, or $3,250, for the four of you.',
+    best: 'Calm beaches, sea turtles and a dinosaur valley',
+    catch: 'Price leaves out flights, paid with Amex points',
+    flights: [
+      { id: 'points', n: 'Paid with Amex points, 2 stops out, 1 stop back', p: 0, h: 16.3, s: 2, d: ['2027-06-19', '2027-07-06'] },
+      { id: 'cash', n: 'Same flights, paid in cash', p: 813, h: 16.3, s: 2, d: ['2027-06-19', '2027-07-06'] },
+    ],
+    stays: [
+      { id: 'monarch', air: '1697764762053927185', n: 'Pacific Monarch, 1 bedroom, rooftop pool', note: 'Free cancellation before 5 June. Only 6 reviews so far. The kids get the 2 single beds, you get the sofa bed.', p: 4917, score: 4.83, r: {} },
+      { id: 'canal', air: '50735175', n: 'Canal view apartment, 1 bedroom, heated rooftop pool', note: 'Free cancellation before 14 June. 2 queen beds and a sofa bed.', p: 4664, score: 4.79, r: { beach: 8 }, why: { beach: '10-minute walk, calm water behind a sea wall', pool: 'Heated rooftop pool' } },
+    ],
+    cost: { food: [3990, 'Breakfast and lunch at home, casual dinners'], act: [719, 'Dinosaur valley, zoo, snorkelling, museum'], local: [828, 'Taxis, buses and a car for 3 days'], extra: [750, 'Bags, insurance, phone data, beach gear'] },
+    rate: { food: 8, kids: 8, weather: 7, visits: 9, security: 9, beach: 9, pool: 7 },
+    why: { food: 'Noodles, rice plates and fresh fruit, but pricey', kids: 'Zoo, aquarium and calm water, no kids’ club', weather: '28°C, about 7 days in 15 with rain', visits: 'Reef fish, a volcano hike, dinosaurs', security: 'Canada: normal precautions', beach: '5-minute walk, calm water behind a sea wall', pool: 'Rooftop pool and hot tub' },
+    visits: [['Hanauma Bay', 'Fish right by the shore, book 2 days before'], ['Diamond Head', 'Early hike with a big view'], ['Kualoa Ranch', 'Ride through the Jurassic Park valley']],
+    eat: [['Marugame Udon, Waikiki', 'Fresh noodles, a Waikiki favourite'], ['Musubi Cafe Iyasume, Waikiki', 'Rice snacks and big plate lunches'], ['Rainbow Drive-In, Honolulu', 'Plate lunches at picnic tables']],
+    days: ['Fly, land at 8:50 pm', 'First swim at Kūhiō Beach', 'Beach and pool', 'Honolulu Zoo', 'Diamond Head, early', 'Snorkel at Hanauma Bay', 'Beach, then Friday fireworks', 'Farmers’ market breakfast', 'Nothing planned', 'Waikīkī Aquarium', 'Children’s Discovery Center', 'North Shore, turtles and pineapple train', 'Kualoa dinosaur valley', 'Ko Olina lagoons', 'Hilton lagoon', 'Fourth of July', 'A really good dinner', 'Last swim, fly home at 10:05 pm'],
+    june: { temp: 28, rain: 7, sea: 26 },
   },
   {
     id: 'dominicana', name: 'Puerto Plata', country: 'Dominican Republic', style: 'All-inclusive package', art: 'dominicana', town: 'Puerto Plata',
